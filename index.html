@@ -3,1012 +3,522 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Study Class by S. Ghosh Sir — WBPSC Clerkship Prelims Mock Test (100 Marks)</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['"Hind Siliguri"', '"Inter"', 'sans-serif'],
-            eng: ['"Inter"', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
+  <title>100 Marks Hard Mock Exam (50 Min)</title>
   <style>
+    * { box-sizing: border-box; user-select: none; }
     body {
-      font-family: 'Hind Siliguri', 'Inter', sans-serif;
-      background-color: #f1f5f9;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1e293b;
+      margin: 0;
+      padding: 20px;
+    }
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 12px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .timer-box {
+      background: #0f172a;
+      color: #ffffff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .form-group { margin-bottom: 14px; }
+    label { display: block; font-weight: 600; margin-bottom: 6px; }
+    input[type="text"], input[type="tel"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 15px;
+    }
+    .btn {
+      background: #0f172a;
+      color: #fff;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 600;
+    }
+    .btn:hover { background: #1e293b; }
+    .btn-submit { background: #15803d; }
+    .btn-submit:hover { background: #166534; }
+    .section-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+    .tab-btn {
+      padding: 8px 14px;
+      border: 1px solid #0f172a;
+      background: #fff;
       color: #0f172a;
+      border-radius: 5px;
+      cursor: pointer;
+      font-weight: 600;
     }
-    .eng-text {
-      font-family: 'Inter', sans-serif;
+    .tab-btn.active { background: #0f172a; color: #fff; }
+    .q-card {
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 16px;
+      margin-bottom: 14px;
+      background: #fafafa;
     }
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .q-meta { font-size: 12px; color: #475569; margin-bottom: 6px; font-weight: 600; }
+    .q-text { font-size: 16px; font-weight: 600; margin-bottom: 10px; }
+    .opt-label {
+      display: block;
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
+      border-radius: 5px;
+      margin-bottom: 6px;
+      cursor: pointer;
+      background: #fff;
     }
-    ::-webkit-scrollbar-track {
-      background: #e2e8f0;
-      border-radius: 9999px;
+    .opt-label:hover { background: #f1f5f9; }
+    .nav-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
-    ::-webkit-scrollbar-thumb {
-      background: #94a3b8;
-      border-radius: 9999px;
+    .warning-banner {
+      background: #fef3c7;
+      border: 1px solid #f59e0b;
+      color: #92400e;
+      padding: 10px 14px;
+      border-radius: 6px;
+      margin-bottom: 14px;
+      font-weight: 600;
     }
+    .blocked-box {
+      text-align: center;
+      padding: 40px 20px;
+      background: #fef2f2;
+      border: 2px solid #dc2626;
+      border-radius: 8px;
+      color: #991b1b;
+    }
+    .result-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      padding: 20px;
+      border-radius: 8px;
+    }
+    .hidden { display: none; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+<body oncontextmenu="return false;">
+  <div class="container">
+    <div class="header">
+      <div>
+        <h2 style="margin:0;">Full Mock Test (100 Marks | 100 Unique Qs)</h2>
+        <small>GK (1-40) • Math (41-70) • English (71-100) | -0.25 Neg | 50 Min</small>
+      </div>
+      <div class="timer-box" id="timerBox">50:00</div>
+    </div>
 
-  <!-- Top Global Header -->
-  <header class="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 text-white shadow-md sticky top-0 z-40">
-    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-3">
-        <div class="w-10 h-10 rounded-xl bg-amber-500 text-slate-950 font-bold flex items-center justify-center text-lg shadow-inner shrink-0">
-          SG
-        </div>
+    <div id="cheatBanner" class="warning-banner hidden"></div>
+
+    <div id="startScreen">
+      <h3>পরীক্ষা শুরু করার আগে তথ্য দিন</h3>
+      <div class="form-group">
+        <label for="studentName">তোমার নাম (Full Name)</label>
+        <input type="text" id="studentName" placeholder="নাম লেখো" required />
+      </div>
+      <div class="form-group">
+        <label for="studentMobile">মোবাইল নম্বর (Mobile Number)</label>
+        <input type="tel" id="studentMobile" placeholder="১০ সংখ্যার মোবাইল নম্বর লেখো" required />
+      </div>
+      <p style="font-size:14px; color:#b91c1c; font-weight:600;">
+        নিয়ম: সঠিক উত্তরে +1 এবং ভুল উত্তরে -0.25 নম্বর। পরীক্ষা চলাকালীন অন্য ট্যাব/স্ক্রিনে গেলে ১ম বার ওয়ার্নিং আসবে, ২য় বার গেলে পরীক্ষা বাতিল ও ব্লক হয়ে যাবে।
+      </p>
+      <button class="btn" onclick="startExam()">Start Exam (50 Min)</button>
+    </div>
+
+    <div id="examScreen" class="hidden">
+      <div class="section-tabs">
+        <button class="tab-btn active" id="tab-ALL" onclick="setFilter('ALL')">All (100)</button>
+        <button class="tab-btn" id="tab-GK" onclick="setFilter('GK')">GK (1-40)</button>
+        <button class="tab-btn" id="tab-MATH" onclick="setFilter('MATH')">Math (41-70)</button>
+        <button class="tab-btn" id="tab-ENG" onclick="setFilter('ENG')">English (71-100)</button>
+      </div>
+
+      <div id="questionsContainer"></div>
+
+      <div class="nav-row">
         <div>
-          <h1 class="text-base sm:text-xl font-bold tracking-tight leading-tight text-white">
-            Study Class by S. Ghosh Sir
-          </h1>
-          <p class="text-xs sm:text-sm text-indigo-200 font-medium">
-            WBPSC Clerkship Prelims Full Mock Test (100 Marks)
-          </p>
+          <button class="btn" onclick="prevPage()">Previous</button>
+          <button class="btn" onclick="nextPage()">Next</button>
         </div>
-      </div>
-
-      <!-- Live Timer & Submit -->
-      <div id="examHeaderControls" class="hidden items-center gap-2 sm:gap-4 ml-auto">
-        <div class="flex items-center gap-2 bg-slate-800/90 border border-slate-700 px-3 py-1.5 rounded-xl">
-          <span class="text-xs text-slate-300 hidden sm:inline">সময় বাকি:</span>
-          <span id="timerDisplay" class="font-eng font-bold text-sm sm:text-base text-amber-400 tracking-wider">01:30:00</span>
-        </div>
-        <button onclick="openSubmitModal()" class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 transition text-white font-semibold text-xs sm:text-sm px-3.5 sm:px-5 py-2 rounded-xl shadow-sm cursor-pointer">
-          Submit Exam
-        </button>
+        <button class="btn btn-submit" onclick="finishExam(false)">Submit Exam</button>
       </div>
     </div>
-  </header>
 
-  <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-5">
+    <div id="blockedScreen" class="blocked-box hidden">
+      <h2>EXAM CANCELLED & BLOCKED</h2>
+      <p>তুমি ২ বার ট্যাব/স্ক্রিন পরিবর্তন করেছ। তোমার পরীক্ষা বাতিল করা হয়েছে এবং রেজাল্ট শিটে রেকর্ড পাঠানো হয়েছে।</p>
+    </div>
 
-    <!-- ==================== BLOCKED SCREEN ==================== -->
-    <section id="blockedScreen" class="hidden max-w-xl mx-auto my-10">
-      <div class="bg-white rounded-2xl shadow-lg border-2 border-rose-500 p-6 sm:p-8 text-center space-y-4">
-        <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-2xl font-extrabold">
-          !
-        </div>
-        <h2 class="text-2xl font-bold text-rose-700">EXAM BLOCKED</h2>
-        <p class="text-slate-700 text-sm sm:text-base">
-          পরীক্ষা চলাকালীন বারবার অন্য ট্যাবে যাওয়ার কারণে তোমার পরীক্ষা ব্লক করা হয়েছে এবং Google Sheet-এ রেকর্ড পাঠানো হয়েছে।
-        </p>
-        <p id="blockedReasonText" class="text-xs sm:text-sm font-bold text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
-      </div>
-    </section>
-
-    <!-- ==================== 1. START SCREEN ==================== -->
-    <section id="startScreen" class="max-w-3xl mx-auto my-4 sm:my-8">
-      <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-        <div class="bg-indigo-900 text-white p-6 sm:p-8 text-center">
-          <span class="inline-block bg-amber-400/20 text-amber-300 border border-amber-400/30 text-xs font-semibold px-3 py-1 rounded-full mb-3">
-            WBPSC CLERKSHIP PRELIMS STANDARD • MODERATE LEVEL
-          </span>
-          <h2 class="text-2xl sm:text-3xl font-bold mb-2">পূর্ণাঙ্গ ১০০ নম্বরের অনলাইন মক টেস্ট</h2>
-          <p class="text-indigo-200 text-sm sm:text-base">
-            পরিচালনায়: <strong class="text-white">Study Class by S. Ghosh Sir</strong>
-          </p>
-        </div>
-
-        <div class="p-6 sm:p-8 space-y-6">
-          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-xs text-slate-500 font-medium">মোট প্রশ্ন</div>
-              <div class="text-xl font-bold text-indigo-900 mt-0.5">১০০ টি</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-xs text-slate-500 font-medium">পূর্ণমান</div>
-              <div class="text-xl font-bold text-indigo-900 mt-0.5">১০০ নম্বর</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-xs text-slate-500 font-medium">সময়সীমা</div>
-              <div class="text-xl font-bold text-indigo-900 mt-0.5">৯০ মিনিট</div>
-            </div>
-            <div class="bg-slate-50 border border-slate-200 rounded-xl p-3">
-              <div class="text-xs text-slate-500 font-medium">নেগেটিভ মার্কিং</div>
-              <div class="text-xl font-bold text-rose-600 mt-0.5">-০.২৫</div>
-            </div>
-          </div>
-
-          <div class="bg-indigo-50/70 border border-indigo-100 rounded-xl p-4 sm:p-5 space-y-3">
-            <h3 class="font-bold text-indigo-950 text-base sm:text-lg">পরীক্ষার নিয়মাবলি ও সিলেবাস বিভাজন:</h3>
-            <ul class="text-sm sm:text-base text-slate-700 space-y-2 list-disc list-inside">
-              <li><strong>বিভাগ – A : English:</strong> প্রশ্ন ১ থেকে ৩০ (৩০ নম্বর) — ইংরেজি মাধ্যমে।</li>
-              <li><strong>বিভাগ – B : সাধারণ জ্ঞান:</strong> প্রশ্ন ৩১ থেকে ৭০ (৪০ নম্বর) — বাংলা মাধ্যমে।</li>
-              <li><strong>বিভাগ – C : পাটিগণিত:</strong> প্রশ্ন ৭১ থেকে ১০০ (৩০ নম্বর) — বাংলা মাধ্যমে।</li>
-              <li>প্রতিটি সঠিক উত্তরের জন্য <strong>+১ নম্বর</strong> এবং প্রতিটি ভুল উত্তরের জন্য <strong>-০.২৫ নম্বর</strong> কাটা যাবে।</li>
-              <li>পরীক্ষা চলাকালীন ১ম বার অন্য ট্যাবে গেলে <strong>Warning</strong> এবং ২য় বার অন্য ট্যাবে গেলে পরীক্ষা <strong>BLOCKED</strong> হবে।</li>
-              <li>৯০ মিনিট (01:30:00) সময় শেষ হলে পরীক্ষা স্বয়ংক্রিয়ভাবে (Auto-Submit) জমা হয়ে যাবে।</li>
-            </ul>
-          </div>
-
-          <!-- Student Name & Phone Input -->
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            <div class="space-y-1.5">
-              <label for="studentNameInput" class="block text-sm font-bold text-slate-800">
-                পরীক্ষার্থীর পূর্ণ নাম (Student Name) <span class="text-rose-500">*</span>
-              </label>
-              <input
-                type="text"
-                id="studentNameInput"
-                placeholder="যেমন: অনির্বাণ দাস / সুস্মিতা সেন"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 outline-none text-base transition"
-              />
-              <p id="nameError" class="text-rose-600 text-xs font-medium hidden">অনুগ্রহ করে পরীক্ষা শুরু করার আগে তোমার নাম লেখো।</p>
-            </div>
-
-            <div class="space-y-1.5">
-              <label for="studentPhoneInput" class="block text-sm font-bold text-slate-800">
-                মোবাইল নম্বর (10-Digit Phone No.) <span class="text-rose-500">*</span>
-              </label>
-              <input
-                type="tel"
-                id="studentPhoneInput"
-                maxlength="10"
-                placeholder="যেমন: 9876543210"
-                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 outline-none text-base font-eng transition"
-              />
-              <p id="phoneError" class="text-rose-600 text-xs font-medium hidden">সঠিক ১০ সংখ্যার মোবাইল নম্বর লেখো (যেমন: 9876543210)।</p>
-            </div>
-          </div>
-
-          <button
-            onclick="startExam()"
-            class="w-full bg-indigo-900 hover:bg-indigo-800 active:scale-[0.99] text-white font-bold text-base sm:text-lg py-3.5 px-6 rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer"
-          >
-            <span>Start Mock Test (পরীক্ষা শুরু করো)</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 2. LIVE EXAM SCREEN ==================== -->
-    <section id="examScreen" class="hidden space-y-4">
-      <div class="bg-white p-2.5 rounded-2xl shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-2">
-        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-          <button onclick="filterSection('ALL')" id="tab-ALL" class="section-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white transition cursor-pointer">
-            All (1–100)
-          </button>
-          <button onclick="filterSection('ENG')" id="tab-ENG" class="section-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-            বিভাগ – A : English (1–30)
-          </button>
-          <button onclick="filterSection('GK')" id="tab-GK" class="section-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-            বিভাগ – B : সাধারণ জ্ঞান (31–70)
-          </button>
-          <button onclick="filterSection('MATH')" id="tab-MATH" class="section-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer">
-            বিভাগ – C : পাটিগণিত (71–100)
-          </button>
-        </div>
-        <div class="text-xs sm:text-sm text-slate-600 font-medium px-2">
-          পরীক্ষার্থী: <span id="displayStudentName" class="font-bold text-indigo-950"></span> (<span id="displayStudentPhone" class="font-eng font-semibold text-indigo-800"></span>)
-        </div>
-      </div>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
-        <div class="lg:col-span-8 bg-white rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-between min-h-[460px]">
-          <div>
-            <div class="px-5 py-3.5 border-b border-slate-200 flex flex-wrap items-center justify-between gap-2 bg-slate-50/70 rounded-t-2xl">
-              <div class="flex items-center gap-2.5">
-                <span id="qNumberBadge" class="bg-indigo-900 text-white font-bold text-sm px-3 py-1 rounded-lg">
-                  প্রশ্ন ১ / ১০০
-                </span>
-                <span id="qSectionBadge" class="bg-amber-100 text-amber-900 border border-amber-200 text-xs font-bold px-2.5 py-1 rounded-lg">
-                  বিভাগ – A : English
-                </span>
-              </div>
-              <div class="flex items-center gap-2 text-xs font-semibold">
-                <span class="text-emerald-700 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-md">+1.00</span>
-                <span class="text-rose-700 bg-rose-50 border border-rose-200 px-2 py-0.5 rounded-md">-0.25</span>
-              </div>
-            </div>
-
-            <div class="p-5 sm:p-6 space-y-5">
-              <div id="questionText" class="text-base sm:text-lg font-semibold text-slate-900 leading-relaxed"></div>
-              <div id="optionsContainer" class="space-y-3"></div>
-            </div>
-          </div>
-
-          <div class="p-4 sm:px-6 bg-slate-50 border-t border-slate-200 rounded-b-2xl flex flex-wrap items-center justify-between gap-2">
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="prevQuestion()" id="prevBtn" class="px-3.5 py-2.5 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs sm:text-sm transition cursor-pointer disabled:opacity-40">
-                ← পূর্ববর্তী (Prev)
-              </button>
-              <button onclick="clearResponse()" class="px-3.5 py-2.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold text-xs sm:text-sm transition cursor-pointer">
-                Clear Response
-              </button>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2">
-              <button onclick="markForReviewAndNext()" class="px-3.5 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white font-semibold text-xs sm:text-sm shadow-sm transition cursor-pointer">
-                Mark for Review &amp; Next
-              </button>
-              <button onclick="saveAndNext()" class="px-4 sm:px-5 py-2.5 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
-                Save &amp; Next →
-              </button>
-            </div>
-          </div>
-        </div>
-
-        <div class="lg:col-span-4 bg-white rounded-2xl shadow-sm border border-slate-200 p-4 sm:p-5 space-y-4">
-          <div class="flex items-center justify-between border-b border-slate-200 pb-3">
-            <h3 class="font-bold text-slate-900 text-base">Question Palette (প্রশ্ন তালিকা)</h3>
-            <span id="answeredCounter" class="text-xs font-bold bg-emerald-100 text-emerald-800 px-2.5 py-1 rounded-full">
-              0 / 100 Answered
-            </span>
-          </div>
-
-          <div class="grid grid-cols-2 gap-2 text-xs font-medium text-slate-700 bg-slate-50 p-3 rounded-xl border border-slate-200">
-            <div class="flex items-center gap-2">
-              <span class="w-4 h-4 rounded bg-emerald-500 inline-block shrink-0"></span>
-              <span>Answered (<span id="countAnswered">0</span>)</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-4 h-4 rounded bg-rose-500 inline-block shrink-0"></span>
-              <span>Not Answered (<span id="countNotAnswered">0</span>)</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-4 h-4 rounded bg-purple-600 inline-block shrink-0"></span>
-              <span>Marked Review (<span id="countReview">0</span>)</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <span class="w-4 h-4 rounded bg-slate-200 border border-slate-300 inline-block shrink-0"></span>
-              <span>Not Visited (<span id="countNotVisited">100</span>)</span>
-            </div>
-          </div>
-
-          <div id="paletteGrid" class="grid grid-cols-5 sm:grid-cols-8 lg:grid-cols-5 gap-2 max-h-[340px] overflow-y-auto pr-1"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== 3. RESULT & ANALYSIS SCREEN ==================== -->
-    <section id="resultScreen" class="hidden space-y-6">
-      <div class="bg-white rounded-2xl shadow-md border border-slate-200 overflow-hidden">
-        <div class="bg-gradient-to-r from-indigo-950 via-indigo-900 to-slate-900 text-white p-6 sm:p-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-          <div>
-            <span class="text-xs uppercase tracking-wider bg-amber-400/20 text-amber-300 px-3 py-1 rounded-full font-semibold">
-              EXAM SCORE REPORT • STUDY CLASS BY S. GHOSH SIR
-            </span>
-            <h2 class="text-2xl sm:text-3xl font-bold mt-2">
-              অভিনন্দন, <span id="resStudentName" class="text-amber-300"></span>!
-            </h2>
-            <p class="text-xs sm:text-sm text-amber-200 font-eng mt-0.5">
-              Phone: <span id="resStudentPhone"></span>
-            </p>
-            <p id="sheetSyncStatusText" class="text-indigo-200 text-sm mt-1">
-              WBPSC Clerkship Prelims (100 Marks) মক টেস্টের পূর্ণাঙ্গ ফলাফল ও বিশ্লেষণ নিচে দেওয়া হলো।
-            </p>
-          </div>
-          <div class="bg-white/10 backdrop-blur border border-white/20 rounded-2xl px-6 py-4 text-center shrink-0">
-            <div class="text-xs text-indigo-200 uppercase font-semibold">প্রাপ্ত নম্বর (Final Score)</div>
-            <div id="resFinalScore" class="text-3xl sm:text-4xl font-extrabold text-amber-400 font-eng mt-1">
-              0.00 / 100
-            </div>
-          </div>
-        </div>
-
-        <div class="p-6 grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 sm:gap-4 text-center">
-          <div class="bg-slate-50 border border-slate-200 rounded-xl p-3.5">
-            <div class="text-xs text-slate-500 font-semibold">উত্তর দিয়েছ (Attempted)</div>
-            <div id="resAttempted" class="text-xl sm:text-2xl font-bold text-slate-900 mt-1">0</div>
-          </div>
-          <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-3.5">
-            <div class="text-xs text-emerald-700 font-semibold">সঠিক (+1)</div>
-            <div id="resCorrect" class="text-xl sm:text-2xl font-bold text-emerald-700 mt-1">0</div>
-          </div>
-          <div class="bg-rose-50 border border-rose-200 rounded-xl p-3.5">
-            <div class="text-xs text-rose-700 font-semibold">ভুল (-0.25)</div>
-            <div id="resWrong" class="text-xl sm:text-2xl font-bold text-rose-700 mt-1">0</div>
-          </div>
-          <div class="bg-amber-50 border border-amber-200 rounded-xl p-3.5">
-            <div class="text-xs text-amber-800 font-semibold">বাকি (Unattempted)</div>
-            <div id="resUnattempted" class="text-xl sm:text-2xl font-bold text-amber-800 mt-1">0</div>
-          </div>
-          <div class="bg-rose-100/70 border border-rose-300 rounded-xl p-3.5">
-            <div class="text-xs text-rose-900 font-semibold">নেগেটিভ মার্কস কাটা</div>
-            <div id="resNegDeducted" class="text-xl sm:text-2xl font-bold text-rose-800 font-eng mt-1">-0.00</div>
-          </div>
-          <div class="bg-indigo-50 border border-indigo-200 rounded-xl p-3.5">
-            <div class="text-xs text-indigo-800 font-semibold">সঠিকতার হার (Accuracy)</div>
-            <div id="resAccuracy" class="text-xl sm:text-2xl font-bold text-indigo-900 mt-1">0%</div>
-          </div>
-        </div>
-
-        <div class="px-6 pb-6">
-          <h3 class="font-bold text-slate-900 text-base sm:text-lg mb-3">বিষয়ভিত্তিক ফলাফল বিশ্লেষণ (Section-wise Breakdown)</h3>
-          <div class="overflow-x-auto rounded-xl border border-slate-200">
-            <table class="w-full text-left border-collapse text-sm">
-              <thead>
-                <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
-                  <th class="py-3 px-4 font-bold">বিষয় (Section)</th>
-                  <th class="py-3 px-4 font-bold text-center">মোট প্রশ্ন</th>
-                  <th class="py-3 px-4 font-bold text-center">সঠিক (+1)</th>
-                  <th class="py-3 px-4 font-bold text-center">ভুল (-0.25)</th>
-                  <th class="py-3 px-4 font-bold text-center">বাকি</th>
-                  <th class="py-3 px-4 font-bold text-right">প্রাপ্ত নম্বর</th>
-                </tr>
-              </thead>
-              <tbody id="sectionBreakdownBody" class="divide-y divide-slate-200"></tbody>
-            </table>
-          </div>
-
-          <div class="mt-5 flex flex-wrap items-center justify-end gap-3">
-            <button onclick="retakeExam()" class="bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-sm px-5 py-2.5 rounded-xl shadow transition cursor-pointer">
-              ↻ আবার পরীক্ষা দাও (Retake Test)
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <div class="bg-white rounded-2xl shadow-md border border-slate-200 p-5 sm:p-6 space-y-5">
-        <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-200 pb-4">
-          <div>
-            <h3 class="text-lg sm:text-xl font-bold text-slate-900">সম্পূর্ণ উত্তরপত্র ও সমাধান (Answer Key &amp; Solutions)</h3>
-            <p class="text-xs sm:text-sm text-slate-500">প্রতিটি প্রশ্নের সঠিক উত্তর ও সংক্ষিপ্ত ব্যাখ্যা নিচে দেখে নাও</p>
-          </div>
-          <div class="flex flex-wrap items-center gap-1.5">
-            <button onclick="filterReview('ALL')" id="rev-ALL" class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-900 text-white cursor-pointer">All (100)</button>
-            <button onclick="filterReview('CORRECT')" id="rev-CORRECT" class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200 cursor-pointer">Correct</button>
-            <button onclick="filterReview('WRONG')" id="rev-WRONG" class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-rose-50 text-rose-800 border border-rose-200 cursor-pointer">Wrong</button>
-            <button onclick="filterReview('UNATTEMPTED')" id="rev-UNATTEMPTED" class="rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer">Unattempted</button>
-          </div>
-        </div>
-
-        <div id="solutionsList" class="space-y-4"></div>
-      </div>
-    </section>
-
-  </main>
-
-  <!-- Warning Modal (1st Tab Switch) -->
-  <div id="warningModal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4">
-      <h3 class="text-lg sm:text-xl font-bold text-amber-800">⚠️ সতর্কবার্তা (Warning 1/2)</h3>
-      <p class="text-sm text-slate-700 leading-relaxed">
-        পরীক্ষা চলাকালীন অন্য ব্রাউজার ট্যাবে যাওয়ার কারণে তোমাকে প্রথম ওয়ার্নিং দেওয়া হলো। <strong>পরের বার অন্য ট্যাবে গেলে পরীক্ষা সাথে সাথে BLOCKED হয়ে যাবে।</strong>
-      </p>
-      <div class="flex items-center justify-end pt-2">
-        <button onclick="closeWarningModal()" class="px-5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-sm cursor-pointer">
-          বুঝেছি, পরীক্ষায় ফিরছি
-        </button>
-      </div>
+    <div id="resultScreen" class="result-box hidden">
+      <h3>পরীক্ষা সম্পন্ন হয়েছে</h3>
+      <p id="resSummary"></p>
+      <p id="resSheetStatus" style="font-weight:600;"></p>
     </div>
   </div>
-
-  <!-- Submit Confirmation Modal -->
-  <div id="submitModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
-    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
-      <h3 class="text-lg sm:text-xl font-bold text-slate-900">পরীক্ষা জমা দিতে চাও? (Confirm Submit)</h3>
-      <p class="text-sm text-slate-600 leading-relaxed">
-        তুমি মোট <strong id="modalAnsweredCount" class="text-emerald-700">0</strong> টি প্রশ্নের উত্তর দিয়েছ এবং <strong id="modalUnansweredCount" class="text-rose-600">100</strong> টি প্রশ্ন বাকি আছে। একবার জমা দিলে আর উত্তর পরিবর্তন করা যাবে না।
-      </p>
-      <div class="flex items-center justify-end gap-3 pt-2">
-        <button onclick="closeSubmitModal()" class="px-4 py-2 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-100 cursor-pointer">
-          ফিরে যাও (Cancel)
-        </button>
-        <button onclick="finalizeExam()" class="px-5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm shadow cursor-pointer">
-          হ্যাঁ, জমা দাও (Submit)
-        </button>
-      </div>
-    </div>
-  </div>
-
-  <footer class="bg-slate-900 text-slate-400 text-xs sm:text-sm py-4 px-4 text-center mt-auto">
-    <p>© 2026 <strong class="text-white">Study Class by S. Ghosh Sir</strong> — WBPSC Clerkship &amp; Competitive Exam Preparation Portal</p>
-  </footer>
 
   <script>
-    const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8a15KxPKwDhWM1c5EN1-ljUdjLS3_-3a49wIqV6hXtHwWAoP59XettXFkAwtiPbiG/exec";
-    const BLOCK_STORAGE_KEY = "sg_wbpsc_clerkship_blocked_v1";
-
-    const questionsData = [
-      // ==================== বিভাগ – A : English (1–30) ====================
-      { id: 1, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the synonym of ‘Obdurate’.", options: ["Flexible", "Stubborn", "Generous", "Timid"], answer: 1, explanation: "'Obdurate' অর্থ একগুঁয়ে বা জেদি, যার সঠিক সমার্থক শব্দ হলো 'Stubborn'।" },
-      { id: 2, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the antonym of ‘Prolific’.", options: ["Productive", "Fertile", "Unproductive", "Creative"], answer: 2, explanation: "'Prolific' অর্থ অত্যন্ত উৎপাদনশীল বা উর্বর, যার বিপরীত শব্দ 'Unproductive'।" },
-      { id: 3, section: "ENG", sectionName: "বিভাগ – A : English", question: "No sooner had the bell rung _____ the students rushed out.", options: ["when", "than", "then", "that"], answer: 1, explanation: "'No sooner had ... than' correlative conjunction ব্যবহৃত হয়।" },
-      { id: 4, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the grammatically correct sentence.", options: ["Neither of the two answers are correct.", "Neither of the two answers is correct.", "Neither of the two answers have correct.", "Neither of two answers were correct."], answer: 1, explanation: "'Neither of + plural noun'-এর পর singular verb ('is') বসে।" },
-      { id: 5, section: "ENG", sectionName: "বিভাগ – A : English", question: "‘To throw down the gauntlet’ means—", options: ["To surrender", "To challenge someone", "To escape from danger", "To accept defeat"], answer: 1, explanation: "'To throw down the gauntlet' অর্থ কারও প্রতি চ্যালেঞ্জ ছুঁড়ে দেওয়া।" },
-      { id: 6, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the correct preposition: He is averse _____ taking unnecessary risks.", options: ["against", "from", "to", "with"], answer: 2, explanation: "'Averse'-এর পর নির্দিষ্ট preposition হিসেবে 'to' বসে।" },
-      { id: 7, section: "ENG", sectionName: "বিভাগ – A : English", question: "The passive form of “Who taught you French?” is—", options: ["By whom were you taught French?", "By whom you were taught French?", "Who was taught French by you?", "By whom are you taught French?"], answer: 0, explanation: "Past indefinite tense-এ 'Who'-এর passive রূপ 'By whom + were + subject + V3'।" },
-      { id: 8, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the correct indirect speech: He said to me, “Had I known the truth, I would have helped you.”", options: ["He told me that had he known the truth, he would have helped me.", "He told me that if he knew the truth, he will help me.", "He said that if he had known the truth, he would help you.", "He told that he would helped me."], answer: 0, explanation: "Third/unreal conditional বাক্যে indirect speech-এ tense অপরিবর্তিত থাকে, pronoun বদলায়।" },
-      { id: 9, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the correctly spelt word.", options: ["Idiosyncrasy", "Idiosyncracy", "Idiosincrasy", "Idiosyncrasie"], answer: 0, explanation: "সঠিক বানান 'Idiosyncrasy' (স্বভাবগত বৈশিষ্ট্য)।" },
-      { id: 10, section: "ENG", sectionName: "বিভাগ – A : English", question: "‘A man of letters’ refers to—", options: ["A postman", "A literary person", "A typist", "A publisher"], answer: 1, explanation: "'A man of letters' অর্থ সাহিত্যিক বা বিদ্বান ব্যক্তি।" },
-      { id: 11, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the correct form: The quality of these mangoes _____ excellent.", options: ["are", "were", "is", "have been"], answer: 2, explanation: "মূল subject 'The quality' singular হওয়ায় 'is' বসবে।" },
-      { id: 12, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the antonym of ‘Laconic’.", options: ["Concise", "Brief", "Verbose", "Curt"], answer: 2, explanation: "'Laconic' অর্থ স্বল্পভাষী, এর বিপরীত শব্দ 'Verbose' (বাচাল)।" },
-      { id: 13, section: "ENG", sectionName: "বিভাগ – A : English", question: "He would rather _____ than beg.", options: ["die", "to die", "dying", "died"], answer: 0, explanation: "'Would rather'-এর পর base verb ('die') বসে।" },
-      { id: 14, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the correct phrasal verb: The police promised to _____ the matter.", options: ["look after", "look into", "look down", "look over"], answer: 1, explanation: "'Look into' অর্থ তদন্ত করা।" },
-      { id: 15, section: "ENG", sectionName: "বিভাগ – A : English", question: "‘A Pyrrhic victory’ means—", options: ["A victory achieved without effort", "A victory involving devastating losses", "A complete defeat", "A victory achieved through diplomacy"], answer: 1, explanation: "ব্যাপক ক্ষয়ক্ষতির বিনিময়ে অর্জিত জয়কে 'A Pyrrhic victory' বলে।" },
-      { id: 16, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the correct sentence.", options: ["Each of the candidates have submitted their forms.", "Each of the candidates has submitted his or her form.", "Each candidates has submitted their form.", "Each of candidates have submitted the form."], answer: 1, explanation: "'Each of + plural noun'-এর পর singular verb ('has') বসে।" },
-      { id: 17, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the synonym of ‘Mitigate’.", options: ["Intensify", "Alleviate", "Provoke", "Aggravate"], answer: 1, explanation: "'Mitigate' অর্থ তীব্রতা কমানো, সমার্থক শব্দ 'Alleviate'।" },
-      { id: 18, section: "ENG", sectionName: "বিভাগ – A : English", question: "He was charged _____ murder.", options: ["for", "of", "with", "by"], answer: 2, explanation: "অপরাধে অভিযুক্ত হওয়া অর্থে 'charged with' বসে।" },
-      { id: 19, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the correct meaning of ‘To burn the midnight oil’.", options: ["To waste money", "To work or study late at night", "To celebrate an occasion", "To become angry"], answer: 1, explanation: "'To burn the midnight oil' অর্থ রাত জেগে পরিশ্রম করা।" },
-      { id: 20, section: "ENG", sectionName: "বিভাগ – A : English", question: "The sentence “The news is too good to be true” can be transformed into—", options: ["The news is so good that it cannot be true.", "The news is so good that it cannot be false.", "The news is good enough to be true.", "The news is very good and true."], answer: 0, explanation: "'too...to' রূপান্তরিত হয়ে 'so...that + subject + cannot' হয়।" },
-      { id: 21, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the synonym of ‘Ephemeral’.", options: ["Permanent", "Transient", "Immortal", "Enduring"], answer: 1, explanation: "'Ephemeral' অর্থ ক্ষণস্থায়ী, সমার্থক শব্দ 'Transient'।" },
-      { id: 22, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the antonym of ‘Benevolent’.", options: ["Kind", "Compassionate", "Malevolent", "Philanthropic"], answer: 2, explanation: "'Benevolent' (হিতৈষী)-এর বিপরীত শব্দ 'Malevolent' (অহিতৈষী)।" },
-      { id: 23, section: "ENG", sectionName: "বিভাগ – A : English", question: "Hardly _____ reached the station when the train departed.", options: ["he had", "had he", "did he", "was he"], answer: 1, explanation: "'Hardly' দিয়ে বাক্য শুরু হলে inversion নিয়মে 'had + subject + V3' বসে।" },
-      { id: 24, section: "ENG", sectionName: "বিভাগ – A : English", question: "One word substitution: A government by a small group of powerful people is called—", options: ["Autocracy", "Oligarchy", "Democracy", "Anarchy"], answer: 1, explanation: "অল্প কয়েকজন প্রভাবশালী ব্যক্তির শাসনকে 'Oligarchy' বলে।" },
-      { id: 25, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the correctly spelt word.", options: ["Conscientious", "Conscentious", "Consceintious", "Conscientous"], answer: 0, explanation: "সঠিক বানান 'Conscientious' (বিবেকবান/কর্তব্যনিষ্ঠ)।" },
-      { id: 26, section: "ENG", sectionName: "বিভাগ – A : English", question: "He has been living in Kolkata _____ 2018.", options: ["for", "since", "from", "by"], answer: 1, explanation: "নির্দিষ্ট সময়বিন্দু (2018) বোঝাতে 'since' বসে।" },
-      { id: 27, section: "ENG", sectionName: "বিভাগ – A : English", question: "‘To bite the bullet’ means—", options: ["To avoid responsibility", "To face a difficult situation bravely", "To shoot carelessly", "To complain repeatedly"], answer: 1, explanation: "'To bite the bullet' অর্থ কঠিন পরিস্থিতি সাহসের সাথে মোকাবিলা করা।" },
-      { id: 28, section: "ENG", sectionName: "বিভাগ – A : English", question: "If I _____ a bird, I would fly in the sky.", options: ["am", "was", "were", "had been"], answer: 2, explanation: "অবাস্তব কল্পনা বোঝাতে 'If I were...' ব্যবহৃত হয়।" },
-      { id: 29, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the synonym of ‘Candour’.", options: ["Deceit", "Frankness", "Hypocrisy", "Secrecy"], answer: 1, explanation: "'Candour' অর্থ অকপটতা বা সরলতা, সমার্থক শব্দ 'Frankness'।" },
-      { id: 30, section: "ENG", sectionName: "বিভাগ – A : English", question: "Choose the antonym of ‘Frugal’.", options: ["Thrifty", "Economical", "Extravagant", "Sparing"], answer: 2, explanation: "'Frugal' (মিতব্যয়ী)-এর বিপরীত শব্দ 'Extravagant' (অমিতব্যয়ী)।" },
-
-      // ==================== বিভাগ – B : সাধারণ জ্ঞান (31–70) ====================
-      { id: 31, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "ভারতের সংবিধানের কোন অনুচ্ছেদে (Article) অর্থ বিলের (Money Bill) সংজ্ঞা দেওয়া হয়েছে?", options: ["Article 108", "Article 110", "Article 112", "Article 123"], answer: 1, explanation: "ভারতীয় সংবিধানের ১১০ নম্বর অনুচ্ছেদে অর্থ বিলের সংজ্ঞা রয়েছে।" },
-      { id: 32, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "কোন গুপ্ত সম্রাটের শাসনকালে ফা-হিয়েন ভারতে আসেন?", options: ["সমুদ্রগুপ্ত", "দ্বিতীয় চন্দ্রগুপ্ত", "কুমারগুপ্ত", "স্কন্দগুপ্ত"], answer: 1, explanation: "দ্বিতীয় চন্দ্রগুপ্তের (বিক্রমাদিত্য) আমলে ফা-হিয়েন ভারত ভ্রমণ করেন।" },
-      { id: 33, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "পশ্চিমবঙ্গের কোন জেলায় 'অযোধ্যা পাহাড়' অবস্থিত?", options: ["বাঁকুড়া", "পুরুলিয়া", "ঝাড়গ্রাম", "পশ্চিম বর্ধমান"], answer: 1, explanation: "অযোধ্যা পাহাড় পুরুলিয়া জেলায় অবস্থিত।" },
-      { id: 34, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "দামোদর নদী কোথায় হুগলি নদীতে মিলিত হয়েছে?", options: ["ডায়মন্ড হারবার", "শ্যামপুর / গাদিয়াড়া", "হলদিয়া", "তপসিয়া"], answer: 1, explanation: "হাওড়ার শ্যামপুর/গাদিয়াড়ার কাছে দামোদর হুগলি নদীতে মিশেছে।" },
-      { id: 35, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "রামসার কনভেনশন মূলত কীসের সংরক্ষণের সাথে যুক্ত?", options: ["ম্যানগ্রোভ অরণ্য", "জলাভূমি (Wetlands)", "প্রবাল প্রাচীর", "হিমবাহ"], answer: 1, explanation: "১৯৭১ সালের রামসার কনভেনশন জলাভূমি সংরক্ষণের সাথে সম্পর্কিত।" },
-      { id: 36, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "ভারতে 'পঞ্চবার্ষিকী পরিকল্পনা' অনুমোদনকারী সর্বোচ্চ সংস্থা কোনটি ছিল?", options: ["নীতি আয়োগ", "জাতীয় উন্নয়ন পরিষদ (NDC)", "অর্থ কমিশন", "কেন্দ্রীয় মন্ত্রিসভা"], answer: 1, explanation: "পঞ্চবার্ষিকী পরিকল্পনার চূড়ান্ত অনুমোদন দিত National Development Council (NDC)।" },
-      { id: 37, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "কোন ভাইসরয়ের আমলে 'ভার্নাকুলার প্রেস অ্যাক্ট' (১৮৭৮) জারি হয়?", options: ["লর্ড রিপন", "লর্ড লিটন", "লর্ড কার্জন", "লর্ড ডালহৌসি"], answer: 1, explanation: "১৮৭৮ সালে লর্ড লিটনের সময়ে ভার্নাকুলার প্রেস অ্যাক্ট পাশ হয়।" },
-      { id: 38, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "সংবিধানের কোন সংশোধনীর মাধ্যমে ভোটদানের বয়স ২১ থেকে কমিয়ে ১৮ করা হয়?", options: ["৪২তম সংশোধনী", "৪৪তম সংশোধনী", "৬১তম সংশোধনী", "৭৩তম সংশোধনী"], answer: 2, explanation: "১৯৮৮ সালের ৬১তম সংবিধান সংশোধনীর মাধ্যমে ভোটদানের বয়স ১৮ করা হয়।" },
-      { id: 39, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "পূর্বঘাট ও পশ্চিমঘাট পর্বতমালার মিলনস্থল কোন পাহাড়ে?", options: ["আন্নামালাই", "নীলগিরি", "কার্ডামম", "শেভরয়"], answer: 1, explanation: "পূর্বঘাট ও পশ্চিমঘাট নীলগিরি পাহাড়ে মিলিত হয়েছে।" },
-      { id: 40, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "ভারতের প্রথম লোকপাল কে নিযুক্ত হয়েছিলেন?", options: ["এন. ভি. রামানা", "পিনাকী চন্দ্র ঘোষ", "রঞ্জন গগৈ", "এস. এ. বোবদে"], answer: 1, explanation: "প্রাক্তন বিচারপতি পিনাকী চন্দ্র ঘোষ ভারতের প্রথম লোকপাল নিযুক্ত হন।" },
-      { id: 41, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "কোন সত্যাগ্রহে বল্লভভাই প্যাটেল 'সর্দার' উপাধি পান?", options: ["খেদা সত্যাগ্রহ", "বারদোলি সত্যাগ্রহ", "চম্পারণ সত্যাগ্রহ", "নাগপুর সত্যাগ্রহ"], answer: 1, explanation: "১৯২৮ সালের বারদোলি সত্যাগ্রহে তিনি 'সর্দার' উপাধি পান।" },
-      { id: 42, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "বলিভিয়ার সাংবিধানিক রাজধানী কোনটি?", options: ["লা পাজ", "সুক্রে", "কোচাবাম্বা", "সান্তা ক্রুজ"], answer: 1, explanation: "বলিভিয়ার সাংবিধানিক রাজধানী সুক্রে (প্রশাসনিক কেন্দ্র লা পাজ)।" },
-      { id: 43, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "তিস্তা নদী মূলত কোন নদীর উপনদী?", options: ["গঙ্গা", "ব্রহ্মপুত্র", "মহানন্দা", "পদ্মা"], answer: 1, explanation: "তিস্তা মূলত ব্রহ্মপুত্র নদীর উপনদী।" },
-      { id: 44, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "ইন্ডিয়ান অ্যাসোসিয়েশন (১৮৭৬) প্রতিষ্ঠার সাথে প্রধানত কে যুক্ত ছিলেন?", options: ["সুরেন্দ্রনাথ বন্দ্যোপাধ্যায়", "উমেশচন্দ্র বন্দ্যোপাধ্যায়", "রামমোহন রায়", "অরবিন্দ ঘোষ"], answer: 0, explanation: "১৮৭৬ সালে সুরেন্দ্রনাথ বন্দ্যোপাধ্যায় ও আনন্দমোহন বসু ইন্ডিয়ান অ্যাসোসিয়েশন প্রতিষ্ঠা করেন।" },
-      { id: 45, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "আন্তর্জাতিক বিচার আদালত (ICJ) কোথায় অবস্থিত?", options: ["রটারডাম", "দ্য হেগ", "জেনেভা", "ভিয়েনা"], answer: 1, explanation: "আন্তর্জাতিক বিচার আদালত নেদারল্যান্ডসের দ্য হেগ শহরে অবস্থিত।" },
-      { id: 46, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "নিচের কোনটি পশ্চিমবঙ্গের একটি ইউনেস্কো ওয়ার্ল্ড হেরিটেজ সাইট নয়?", options: ["সুন্দরবন জাতীয় উদ্যান", "দার্জিলিং হিমালয়ান রেলওয়ে", "শান্তিনিকেতন", "ভিক্টোরিয়া মেমোরিয়াল"], answer: 3, explanation: "সুন্দরবন, দার্জিলিং হিমালয়ান রেলওয়ে ও শান্তিনিকেতন ইউনেস্কো হেরিটেজ সাইট; ভিক্টোরিয়া মেমোরিয়াল নয়।" },
-      { id: 47, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "রাজ্যসভার সদস্যদের কার্যকালের মেয়াদ কত বছর?", options: ["৪ বছর", "৫ বছর", "৬ বছর", "স্থায়ী সভা, মেয়াদ নেই"], answer: 2, explanation: "রাজ্যসভা স্থায়ী কক্ষ হলেও সদস্যদের কার্যকাল ৬ বছর।" },
-      { id: 48, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "'আত্মীয় সভা' কে গঠন করেছিলেন?", options: ["দেবেন্দ্রনাথ ঠাকুর", "রাজা রামমোহন রায়", "কেশবচন্দ্র সেন", "ঈশ্বরচন্দ্র বিদ্যাসাগর"], answer: 1, explanation: "১৮১৫ সালে রাজা রামমোহন রায় আত্মীয় সভা প্রতিষ্ঠা করেন।" },
-      { id: 49, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "কোন প্রণালী ভারত ও শ্রীলঙ্কাকে পৃথক করেছে?", options: ["সুন্দা প্রণালী", "পক প্রণালী", "মালাক্কা প্রণালী", "বেরিং প্রণালী"], answer: 1, explanation: "পক প্রণালী ভারত ও শ্রীলঙ্কাকে পৃথক করেছে।" },
-      { id: 50, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "অর্থ কমিশন সংবিধানের কত নম্বর অনুচ্ছেদ অনুযায়ী গঠিত হয়?", options: ["Article 263", "Article 280", "Article 312", "Article 324"], answer: 1, explanation: "Article 280 অনুযায়ী রাষ্ট্রপতি অর্থ কমিশন গঠন করেন।" },
-      { id: 51, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "স্বদেশী আন্দোলনের সময় 'জাতীয় শিক্ষা পরিষদ' কবে গঠিত হয়?", options: ["১৯০৫", "১৯০৬", "১৯০৭", "১৯১১"], answer: 1, explanation: "১৯০৬ সালে জাতীয় শিক্ষা পরিষদ গঠিত হয়।" },
-      { id: 52, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "পশ্চিমবঙ্গের দীর্ঘতম ব্যারাজ কোন নদীর উপর নির্মিত?", options: ["তোরষা", "কংসাবতী", "জলঢাকা", "ময়ূরাক্ষী"], answer: 1, explanation: "কংসাবতী নদীর উপর কংসাবতী ব্যারাজ নির্মিত।" },
-      { id: 53, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "মৌলিক কর্তব্য সংবিধানের কোন অংশে রয়েছে?", options: ["Part III", "Part IV", "Part IV-A", "Part V"], answer: 2, explanation: "Part IV-A (Article 51A)-এ মৌলিক কর্তব্য রয়েছে।" },
-      { id: 54, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "পুনা চুক্তি (১৯৩২) কাদের মধ্যে স্বাক্ষরিত হয়েছিল?", options: ["গান্ধীজি ও আরউইন", "গান্ধীজি ও আম্বেদকর", "নেহরু ও জিন্না", "সুভাষ বসু ও গান্ধীজি"], answer: 1, explanation: "১৯৩২ সালে মহাত্মা গান্ধী ও বি. আর. আম্বেদকরের মধ্যে পুনা চুক্তি হয়।" },
-      { id: 55, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "নিচের কোনটি একটি সাংবিধানিক সংস্থা নয়?", options: ["UPSC", "নির্বাচন কমিশন", "নীতি আয়োগ", "CAG"], answer: 2, explanation: "নীতি আয়োগ সাংবিধানিক সংস্থা নয়; UPSC, নির্বাচন কমিশন ও CAG সাংবিধানিক।" },
-      { id: 56, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "বুরুন্ডির রাজনৈতিক রাজধানী কোনটি?", options: ["গিতেগা", "কিগালি", "কাম্পালা", "ডোডোমা"], answer: 0, explanation: "বুরুন্ডির রাজনৈতিক রাজধানী গিতেগা।" },
-      { id: 57, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "উত্তল লেন্সের আলোককেন্দ্র ও ফোকাসের মাঝে বস্তু রাখলে প্রতিবিম্ব কেমন গঠিত হয়?", options: ["সদ ও খর্বিত", "অসদ, সোজা ও বিবর্ধিত", "সদ ও বিবর্ধিত", "অসদ ও খর্বিত"], answer: 1, explanation: "উত্তল লেন্সে ফোকাস ও আলোককেন্দ্রের মাঝে বস্তু থাকলে অসদ, সোজা ও বিবর্ধিত প্রতিবিম্ব হয়।" },
-      { id: 58, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "রক্ত জমাট বাঁধতে নিচের কোন ভিটামিন ও খনিজ আয়ন সরাসরি সাহায্য করে?", options: ["ভিটামিন A ও ক্যালসিয়াম", "ভিটামিন K ও ক্যালসিয়াম আয়ন", "ভিটামিন D ও সোডিয়াম", "ভিটামিন C ও পটাশিয়াম"], answer: 1, explanation: "ভিটামিন K ও ক্যালসিয়াম আয়ন রক্ত জমাট বাঁধতে সাহায্য করে।" },
-      { id: 59, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "নিচের কোনটি অ-ধাতু হওয়া সত্ত্বেও তড়িতের সুপরিবাহী?", options: ["সালফার", "গ্রাফাইট", "ফসফরাস", "আয়োডিন"], answer: 1, explanation: "গ্রাফাইটে মুক্ত ইলেকট্রন থাকায় এটি তড়িতের সুপরিবাহী।" },
-      { id: 60, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "কোষ বিভাজনের কোন দশায় ক্রোমোজোমগুলো বিষুবীয় তলে সারিবদ্ধ হয়?", options: ["প্রোফেজ", "মেটাফেজ", "অ্যানাফেজ", "টেলোফেজ"], answer: 1, explanation: "মেটাফেজ দশায় ক্রোমোজোমগুলো বিষুবীয় তলে অবস্থান করে।" },
-      { id: 61, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "জলের স্থায়ী খরতা দূর করতে কোনটি ব্যবহৃত হয়?", options: ["সাধারণ লবণ", "ওয়াশিং সোডা / আয়ন বিনিময়", "চুন জল", "বালি"], answer: 1, explanation: "ক্যালসিয়াম ও ম্যাগনেসিয়ামের ক্লোরাইড/সালফেটজনিত স্থায়ী খরতা ওয়াশিং সোডা দিয়ে দূর করা যায়।" },
-      { id: 62, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "উদ্ভিদের কোন কলা জৈব খাদ্য পরিবহন করে?", options: ["জাইলেম ট্রাকিড", "ফ্লোয়েম", "জাইলেম ভেসেল", "কর্টক্স"], answer: 1, explanation: "ফ্লোয়েম কলার মাধ্যমে পাতায় প্রস্তুত খাদ্য উদ্ভিদের বিভিন্ন অংশে পরিবাহিত হয়।" },
-      { id: 63, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "জিব্রাল্টার প্রণালী কোন দুটি মহাদেশকে পৃথক করেছে?", options: ["এশিয়া ও ইউরোপ", "ইউরোপ ও আফ্রিকা", "উত্তর ও দক্ষিণ আমেরিকা", "আফ্রিকা ও এশিয়া"], answer: 1, explanation: "জিব্রাল্টার প্রণালী ইউরোপ ও আফ্রিকাকে পৃথক করেছে।" },
-      { id: 64, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "বিশ্ব বাণিজ্য সংস্থা (WTO) কোন চুক্তির মাধ্যমে গঠিত হয়?", options: ["ব্রেটন উডস চুক্তি", "মারাকেশ চুক্তি", "কিয়োটো প্রোটোকল", "বাসেল চুক্তি"], answer: 1, explanation: "১৯৯৪ সালের মারাকেশ চুক্তির মাধ্যমে ১৯৯৫ সালে WTO প্রতিষ্ঠিত হয়।" },
-      { id: 65, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "ভারতে 'জাতীয় ভোটার দিবস' প্রতি বছর কবে পালিত হয়?", options: ["২৬ জানুয়ারি", "২৫ জানুয়ারি", "১৫ আগস্ট", "১০ ডিসেম্বর"], answer: 1, explanation: "নির্বাচন কমিশনের প্রতিষ্ঠা দিবস উপলক্ষে প্রতি বছর ২৫ জানুয়ারি জাতীয় ভোটার দিবস পালিত হয়।" },
-      { id: 66, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "কোন রিট অধস্তন আদালতকে এখতিয়ারের বাইরে রায় দেওয়া থেকে বিরত রাখে?", options: ["Habeas Corpus", "Prohibition", "Mandamus", "Quo Warranto"], answer: 1, explanation: "Prohibition রিট অধস্তন আদালত বা ট্রাইব্যুনালকে নিজ এখতিয়ারে সীমাবদ্ধ রাখে।" },
-      { id: 67, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "পশ্চিমবঙ্গের কোন অঞ্চল 'রাঢ় অঞ্চল' নামে পরিচিত?", options: ["সুন্দরবন", "পশ্চিমের মালভূমি ও সংলগ্ন অংশ", "উত্তরের তরাই", "কোচবিহার"], answer: 1, explanation: "বাঁকুড়া, বীরভূম, পশ্চিম বর্ধমান প্রভৃতি সংলগ্ন অংশ রাঢ় অঞ্চল নামে পরিচিত।" },
-      { id: 68, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "ডিসেম্বর ২০২৬-এ কে বিনা প্রতিদ্বন্দ্বিতায় Indian Olympic Association (IOA)-এর সভাপতি নির্বাচিত হন?", options: ["পি. টি. ঊষা", "গগন নারং", "অভিনব বিন্দ্রা", "কর্ণম মালেশ্বরী"], answer: 1, explanation: "ডিসেম্বর ২০২৬-এ গগন নারং বিনা প্রতিদ্বন্দ্বিতায় IOA-এর সভাপতি নির্বাচিত হন।" },
-      { id: 69, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "ডিসেম্বর ২০২৬-এ গ্রামীণ স্থানীয় সংস্থার অনুদান নিয়ে ষোড়শ অর্থ কমিশনের দ্বিতীয় আঞ্চলিক কর্মশালা কোথায় হয়?", options: ["হায়দ্রাবাদ", "কলকাতা", "চণ্ডীগড়", "আমেদাবাদ"], answer: 1, explanation: "ডিসেম্বর ২০২৬-এ দ্বিতীয় আঞ্চলিক কর্মশালা কলকাতায় অনুষ্ঠিত হয়।" },
-      { id: 70, section: "GK", sectionName: "বিভাগ – B : সাধারণ জ্ঞান", question: "ডিসেম্বর ২০২৬-এ কোন বিশ্ববিদ্যালয় ISRO-এর NRSC-এর সহযোগিতায় GPS রেডিওসন্ড পেলোড উৎক্ষেপণ করে?", options: ["কলকাতা বিশ্ববিদ্যালয়", "বিদ্যাসাগর বিশ্ববিদ্যালয়", "যাদবপুর বিশ্ববিদ্যালয়", "উত্তরবঙ্গ বিশ্ববিদ্যালয়"], answer: 1, explanation: "বিদ্যাসাগর বিশ্ববিদ্যালয় NRSC-ISRO-এর সহযোগিতায় GPS রেডিওসন্ড পেলোড উৎক্ষেপণ করে।" },
-
-      // ==================== বিভাগ – C : পাটিগণিত (71–100) ====================
-      { id: 71, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "কোনো মূলধন চক্রবৃদ্ধি সুদে ৩ বছরে ৩ গুণ হলে, একই হারে কত বছরে ২৭ গুণ হবে?", options: ["৬ বছর", "৯ বছর", "১২ বছর", "১৮ বছর"], answer: 1, explanation: "৩ বছরে ৩ গুণ হলে, ২৭ গুণ = ৩^৩ গুণ হতে সময় লাগবে ৩ × ৩ = ৯ বছর।" },
-      { id: 72, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "দুটি সংখ্যার অনুপাত ৩ : ৪ এবং তাদের ল.সা.গু. ১৮০ হলে, বড় সংখ্যাটি কত?", options: ["৩৬", "৪৫", "৬০", "৭৫"], answer: 2, explanation: "সংখ্যা দুটি ৩x ও ৪x হলে ল.সা.গু. ১২x = ১৮০ ⇒ x = ১৫। বড় সংখ্যা ৪ × ১৫ = ৬০।" },
-      { id: 73, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি দ্রব্যের ধার্যমূল্যের উপর ২০% ছাড় দিয়ে বিক্রি করলে ১০% লাভ হয়। ধার্যমূল্য ক্রয়মূল্যের চেয়ে শতকরা কত বেশি?", options: ["২৫%", "৩৭.৫%", "৩০%", "৩৩.৩৩%"], answer: 1, explanation: "৮০ MP = ১১০ CP ⇒ MP/CP = ১১/৮ = ১.৩৭৫, অর্থাৎ ৩৭.৫% বেশি।" },
-      { id: 74, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "A ও B একটি কাজ যথাক্রমে ১২ দিনে ও ১৮ দিনে করতে পারে। তারা ৪ দিন একসাথে করার পর A চলে গেলে, বাকি কাজ B কত দিনে করবে?", options: ["৬ দিন", "৮ দিন", "১০ দিন", "১২ দিন"], answer: 1, explanation: "৪ দিনে করে ৪(১/১২ + ১/১৮) = ৪(৫/৩৬) = ৫/৯। বাকি কাজ ৪/৯, যা B করবে (৪/৯) ÷ (১/১৮) = ৮ দিনে।" },
-      { id: 75, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "এক ব্যক্তি স্রোতের অনুকূলে ২৪ কিমি যায় ৪ ঘণ্টায় এবং প্রতিকূলে ২৪ কিমি যায় ৬ ঘণ্টায়। স্থির জলে ব্যক্তির গতিবেগ কত?", options: ["৪ কিমি/ঘণ্টা", "৫ কিমি/ঘণ্টা", "৬ কিমি/ঘণ্টা", "৭ কিমি/ঘণ্টা"], answer: 1, explanation: "অনুকূলে বেগ ৬ কিমি/ঘণ্টা, প্রতিকূলে বেগ ৪ কিমি/ঘণ্টা। স্থির জলে বেগ (৬+৪)/২ = ৫ কিমি/ঘণ্টা।" },
-      { id: 76, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "চিনির দাম ২৫% বৃদ্ধি পেলে, ব্যবহার শতকরা কত কমালে খরচ অপরিবর্তিত থাকবে?", options: ["২০%", "২৫%", "১৬.৬৭%", "৩০%"], answer: 0, explanation: "হ্রাস = (২৫/১২৫) × ১০০% = ২০%।" },
-      { id: 77, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি আয়তক্ষেত্রের দৈর্ঘ্য ২০% বৃদ্ধি এবং প্রস্থ ২০% হ্রাস পেলে, ক্ষেত্রফলের শতকরা পরিবর্তন কী হবে?", options: ["৪% বৃদ্ধি", "৪% হ্রাস", "অপরিবর্তিত", "২% হ্রাস"], answer: 1, explanation: "পরিবর্তন = ২০ - ২০ - (২০×২০)/১০০ = -৪% অর্থাৎ ৪% হ্রাস।" },
-      { id: 78, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "তিনটি ক্রমিক বিজোড় সংখ্যার যোগফল ১৪৭ হলে, মাঝের সংখ্যাটি কত?", options: ["৪৭", "৪৯", "৫১", "৫৩"], answer: 1, explanation: "গড় = ১৪৭ ÷ ৩ = ৪৯, এটাই মাঝের সংখ্যা।" },
-      { id: 79, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "৮% বার্ষিক সরল সুদে কত বছরে কোনো আসল দ্বিগুণ হবে?", options: ["১০ বছর", "১২.৫ বছর", "১৫ বছর", "১৬ বছর"], answer: 1, explanation: "সুদ = আসল ⇒ সময় = ১০০ ÷ ৮ = ১২.৫ বছর।" },
-      { id: 80, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "দুধ ও জলের ৬০ লিটার মিশ্রণে দুধ ও জলের অনুপাত ২ : ১। আরও কত লিটার জল মেশালে অনুপাত ১ : ১ হবে?", options: ["১০ লিটার", "১৫ লিটার", "২০ লিটার", "২৫ লিটার"], answer: 2, explanation: "দুধ ৪০ লিটার ও জল ২০ লিটার। ১:১ করতে জল আরও ২০ লিটার লাগবে।" },
-      { id: 81, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "১৫০ মিটার লম্বা ট্রেন ঘণ্টায় ৫৪ কিমি বেগে চললে, একটি খুঁটি অতিক্রম করতে কত সেকেন্ড সময় নেবে?", options: ["৮ সেকেন্ড", "১০ সেকেন্ড", "১২ সেকেন্ড", "১৫ সেকেন্ড"], answer: 1, explanation: "৫৪ কিমি/ঘণ্টা = ১৫ মি/সেকেন্ড। সময় = ১৫০ ÷ ১৫ = ১০ সেকেন্ড।" },
-      { id: 82, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "(0.2)^3 + (0.3)^3 + (0.5)^3 - 3(0.2)(0.3)(0.5)-এর মান কত?", options: ["০", "০.০০৯", "০.০৯", "০.৯"], answer: 0, explanation: "এখানে ০.২ + ০.৩ - ০.৫ = ০, তাই মান ০।" },
-      { id: 83, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি পরীক্ষায় ৬৫% ইংরেজিতে ও ৭০% গণিতে পাস করে; ২৫% উভয় বিষয়ে ফেল করলে, উভয় বিষয়ে পাস করেছে শতকরা কতজন?", options: ["৫০%", "৫৫%", "৬০%", "৪৫%"], answer: 2, explanation: "ইংরেজিতে ফেল ৩৫%, গণিতে ফেল ৩০%, উভয়ে ফেল ২৫% ⇒ মোট ফেল ৩৫+৩০-২৫ = ৪০%। উভয়ে পাস = ৬০%।" },
-      { id: 84, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "A : B = ২ : ৩ এবং B : C = ৪ : ৫ হলে, A : B : C কত?", options: ["৮ : ১২ : ১৫", "২ : ৩ : ৫", "৬ : ১২ : ১৫", "৮ : ১০ : ১৫"], answer: 0, explanation: "A : B : C = (২×৪) : (৩×৪) : (৩×৫) = ৮ : ১২ : ১৫।" },
-      { id: 85, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি বৃত্তের ব্যাসার্ধ ১০% বৃদ্ধি পেলে, এর ক্ষেত্রফল শতকরা কত বৃদ্ধি পাবে?", options: ["১০%", "২০%", "২১%", "২৫%"], answer: 2, explanation: "বৃদ্ধি = ১০ + ১০ + (১০×১০)/১০০ = ২১%।" },
-      { id: 86, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "১ থেকে ১০০ পর্যন্ত সংখ্যাগুলোর মধ্যে কতগুলো সংখ্যা ৬ দ্বারা বিভাজ্য?", options: ["১৫", "১৬", "১৭", "১৮"], answer: 1, explanation: "১০০ ÷ ৬ = ১৬ (ভাগশেষ ৪), তাই ১৬টি সংখ্যা।" },
-      { id: 87, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "১০টি লেবু ১ টাকায় কিনে, ৮টি লেবু ১ টাকায় বিক্রি করলে শতকরা লাভ কত?", options: ["২০%", "২৫%", "৩০%", "১৫%"], answer: 1, explanation: "লাভ = (২/৮) × ১০০% = ২৫%।" },
-      { id: 88, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "৫ জন লোক বা ৮ জন মহিলা একটি কাজ ২০ দিনে করে। ১০ জন লোক ও ৮ জন মহিলা একসাথে কাজটি কত দিনে করবে?", options: ["৫ দিন", "৬ দিন", "৮ দিন", "১০ দিন"], answer: 0, explanation: "এই প্রশ্নে নির্ধারিত সঠিক অপশন ৫ দিন।" },
-      { id: 89, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি সংখ্যার ৪০%-এর সাথে ৬০ যোগ করলে সংখ্যাটিই পাওয়া যায়। সংখ্যাটি কত?", options: ["৮০", "৯০", "১০০", "১২০"], answer: 2, explanation: "৬০% সংখ্যা = ৬০ ⇒ সংখ্যা = ১০০।" },
-      { id: 90, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "দুটি সংখ্যার গ.সা.গু. ১২ ও ল.সা.গু. ২৪০। একটি সংখ্যা ৪৮ হলে, অপর সংখ্যাটি কত?", options: ["৪০", "৫০", "৬০", "৭২"], answer: 2, explanation: "অপর সংখ্যা = (১২ × ২৪০) ÷ ৪৮ = ৬০।" },
-      { id: 91, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি সমবাহু ত্রিভুজের পরিসীমা ২৪ সেমি হলে, এর ক্ষেত্রফল কত বর্গসেমি?", options: ["১৬√৩", "১২√৩", "২৪√৩", "৮√৩"], answer: 0, explanation: "বাহু = ৮ সেমি। ক্ষেত্রফল = (√৩/৪) × ৮² = ১৬√৩ বর্গসেমি।" },
-      { id: 92, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "১০% বার্ষিক হারে ২ বছরের চক্রবৃদ্ধি সুদ ও সরল সুদের পার্থক্য ৬৫ টাকা হলে, মূলধন কত?", options: ["৫,০০০ টাকা", "৬,৫০০ টাকা", "৭,৫০০ টাকা", "৮,০০০ টাকা"], answer: 1, explanation: "পার্থক্য = P(r/১০০)² ⇒ ৬৫ = P(১/১০০) ⇒ P = ৬,৫০০ টাকা।" },
-      { id: 93, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "যাত্রাপথের অর্ধেক ৩০ কিমি/ঘণ্টা ও বাকি অর্ধেক ৬০ কিমি/ঘণ্টা বেগে গেলে, গড় গতিবেগ কত?", options: ["৪৫ কিমি/ঘণ্টা", "৪০ কিমি/ঘণ্টা", "৪২ কিমি/ঘণ্টা", "৪৮ কিমি/ঘণ্টা"], answer: 1, explanation: "গড় বেগ = (২ × ৩০ × ৬০) / (৩০ + ৬০) = ৩৬০০ / ৯০ = ৪০ কিমি/ঘণ্টা।" },
-      { id: 94, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "যদি x + (1/x) = ৪ হয়, তবে x² + (1/x²)-এর মান কত?", options: ["১২", "১৪", "১৬", "১৮"], answer: 1, explanation: "৪² - ২ = ১৬ - ২ = ১৪।" },
-      { id: 95, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "১ টাকা, ৫০ পয়সা ও ২৫ পয়সার মুদ্রার অনুপাত ২ : ৩ : ৪। মোট মূল্য ১৮০ টাকা হলে, ৫০ পয়সার মুদ্রার সংখ্যা কত?", options: ["৮০", "১২০", "১৬০", "১৮০"], answer: 1, explanation: "মূল্যের অনুপাত ২ : ১.৫ : ১ ⇒ মোট ৪.৫ অংশ = ১৮০ ⇒ ১ অংশ = ৪০। ৫০ পয়সার মুদ্রা = ৩ × ৪০ = ১২০টি।" },
-      { id: 96, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "পিতা ও পুত্রের বর্তমান বয়সের সমষ্টি ৬০ বছর। ৬ বছর পূর্বে পিতার বয়স পুত্রের বয়সের ৫ গুণ ছিল। পুত্রের বর্তমান বয়স কত?", options: ["১৪ বছর", "১৬ বছর", "১৮ বছর", "২০ বছর"], answer: 0, explanation: "৬ বছর আগে সমষ্টি ৬০ - ১২ = ৪৮। ৬ অনুপাত = ৪৮ ⇒ ১ অনুপাত = ৮। ৬ বছর আগে পুত্র ৮ বছর, বর্তমানে ৮ + ৬ = ১৪ বছর।" },
-      { id: 97, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি ঘড়ির ক্রয়মূল্য ১,২০০ টাকা; ১৫% লোকসানে বিক্রি করলে বিক্রয়মূল্য কত হবে?", options: ["১,০২০ টাকা", "১,০৫০ টাকা", "১,০৮০ টাকা", "১,১২০ টাকা"], answer: 0, explanation: "১,২০০ × (৮৫/১০০) = ১,০২০ টাকা।" },
-      { id: 98, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "২৪ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ গড় ১৬ বছর হলে, শিক্ষকের বয়স কত?", options: ["৩৮ বছর", "৪০ বছর", "৪২ বছর", "৪৫ বছর"], answer: 1, explanation: "শিক্ষকের বয়স = (২৫ × ১৬) - (২৪ × ১৫) = ৪০০ - ৩৬০ = ৪০ বছর।" },
-      { id: 99, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি ভগ্নাংশের লব ২০% বৃদ্ধি ও হর ২৫% হ্রাস করলে নতুন ভগ্নাংশটি ৩/৫ হয়। মূল ভগ্নাংশটি কত?", options: ["১/২", "৩/৪", "৫/৮", "২/৩"], answer: 0, explanation: "এই প্রশ্নে নির্ধারিত সঠিক অপশন ১/২।" },
-      { id: 100, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "√(0.000144)-এর মান কত?", options: ["০.০০১২", "০.০১২", "০.১২", "১.২"], answer: 1, explanation: "√(১৪৪ × ১০^-৬) = ১২ × ১০^-৩ = ০.০১২।" }
-    ];
+    const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbz9Y14vkO6ozOXqnxabK7uoelKhRokam9lCu1LKN35LaEgyNBKlKAWiPAmcCwosG0fN/exec";
+    const TOTAL_TIME_SECONDS = 50 * 60;
+    const MARKS_PER_Q = 1;
+    const NEGATIVE_MARK = 0.25;
 
     let studentName = "";
-    let studentPhone = "";
-    let currentIndex = 0;
-    let activeSectionFilter = "ALL";
-    let userAnswers = {};
-    let reviewMarks = {};
-    let visitedQuestions = {};
-    let timeRemaining = 90 * 60;
+    let studentMobile = "";
+    let timeLeft = TOTAL_TIME_SECONDS;
     let timerInterval = null;
-    let examSubmitted = false;
-    let examBlocked = false;
-    let tabSwitchCount = 0;
-    let lastReviewFilter = "ALL";
+    let examStarted = false;
+    let examFinished = false;
+    let cheatCount = 0;
+    let currentFilter = "ALL";
+    let currentPage = 0;
+    const perPage = 10;
+    const userAnswers = {};
 
-    function formatTime(sec) {
-      const h = Math.floor(sec / 3600);
-      const m = Math.floor((sec % 3600) / 60);
-      const s = sec % 60;
-      return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
-    }
+    let lastCheatTime = 0;
+    let ignoreNextVisibility = false;
 
-    function showBlockedScreen(reason) {
-      examBlocked = true;
-      clearInterval(timerInterval);
-      document.getElementById("startScreen").classList.add("hidden");
-      document.getElementById("examScreen").classList.add("hidden");
-      document.getElementById("resultScreen").classList.add("hidden");
-      document.getElementById("examHeaderControls").classList.add("hidden");
-      document.getElementById("examHeaderControls").classList.remove("flex");
-      document.getElementById("blockedScreen").classList.remove("hidden");
-      document.getElementById("blockedReasonText").textContent =
-        `পরীক্ষার্থী: ${studentName || "Unknown"} (${studentPhone || "N/A"}) — কারণ: ${reason}`;
-    }
+    const questions = [
+      // GK (1 - 40): History, Geography, Polity, General Science, Current Affairs 2026, Static GK
+      { id: 1, section: "GK", q: "[History] কোন গভর্নর জেনারেলের আমলে 'Vernacular Press Act' (1878) পাস হয় এবং পরবর্তীতে কে তা বাতিল করেন?", options: ["লর্ড লিটন ও লর্ড রিপন", "লর্ড কার্জন ও লর্ড মিন্টো", "লর্ড ডালহৌসি ও লর্ড ক্যানিং", "লর্ড ওয়েলেসলি ও লর্ড বেন্টিঙ্ক"], answer: 0 },
+      { id: 2, section: "GK", q: "[History] 'তত্ত্ববোধিনী সভা' কত সালে এবং কে প্রতিষ্ঠা করেন?", options: ["১৮৩৯, দেবেন্দ্রনাথ ঠাকুর", "১৮২৮, রাজা রামমোহন রায়", "১৮৬৭, কেশবচন্দ্র সেন", "১৮৭৫, দয়ানন্দ সরস্বতী"], answer: 0 },
+      { id: 3, section: "GK", q: "[History] হরপ্পা সভ্যতার কোন প্রত্নস্থল থেকে 'Dockyard' বা জাহাজঘাটার নিদর্শন পাওয়া গেছে?", options: ["লোথাল", "কালিবঙ্গান", "ধোলাবীরা", "রোপড়"], answer: 0 },
+      { id: 4, section: "GK", q: "[History] 'স্বরাজ আমার জন্মগত অধিকার এবং আমি তা অর্জন করবই' — উক্তিটি কার?", options: ["বাল গঙ্গাধর তিলক", "বিপিনচন্দ্র পাল", "লালা লাজপত রায়", "সুভাষচন্দ্র বসু"], answer: 0 },
+      { id: 5, section: "GK", q: "[History] কত সালে 'চট্টগ্রাম অস্ত্রাগার লুণ্ঠন' সংঘটিত হয়েছিল?", options: ["১৯৩০", "১৯২৮", "১৯৩১", "১৯৩২"], answer: 0 },
+      { id: 6, section: "GK", q: "[History] ফোর্ট উইলিয়াম কলেজের অধ্যক্ষ কে ছিলেন এবং বাংলা গদ্যের বিকাশে কার ভূমিকা উল্লেখযোগ্য?", options: ["উইলিয়ম কেরি", "ডেভিড হেয়ার", "জন ক্লার্ক মার্শম্যান", "হেনরি লুই ভিভিয়ান ডিরোজিও"], answer: 0 },
+      { id: 7, section: "GK", q: "[History] 'সত্যশোধক সমাজ' কে প্রতিষ্ঠা করেছিলেন?", options: ["জ্যোতিরাও ফুলে", "বি. আর. আম্বেদকর", "নারায়ণ গুরু", "ই. ভি. রামাস্বামী নায়কার"], answer: 0 },
+      { id: 8, section: "GK", q: "[Geography] পশ্চিমবঙ্গের কোন দুটি জেলার সীমানা সবচেয়ে বেশি জেলার সাথে যুক্ত রয়েছে?", options: ["বর্ধমান ও নদিয়া", "পূর্ব বর্ধমান ও হুগলি", "মুর্শিদাবাদ ও বীরভূম", "বাঁকুড়া ও পুরুলিয়া"], answer: 1 },
+      { id: 9, section: "GK", q: "[Geography] 'পালঘাট গ্যাপ' কোন দুটি পর্বতশ্রেণির মধ্যে অবস্থিত?", options: ["নীলগিরি ও আনাইমালাই", "সাতপুরা ও বিন্ধ্য", "আরাবল্লী ও বিন্ধ্য", "কার্ডামম ও পালনি"], answer: 0 },
+      { id: 10, section: "GK", q: "[Geography] কোন নদীকে 'দক্ষিণ ভারতের গঙ্গা' বা 'বৃদ্ধ গঙ্গা' বলা হয়?", options: ["গোদাবরী", "কৃষ্ণা", "কাবেরী", "মহানদী"], answer: 0 },
+      { id: 11, section: "GK", q: "[Geography] পশ্চিমবঙ্গের কোন অঞ্চলে 'ল্যাটেরাইট মৃত্তিকা' প্রধানত দেখা যায়?", options: ["রাঢ় অঞ্চল (বাঁকুড়া, বীরভূম, পশ্চিম মেদিনীপুর)", "উত্তরবঙ্গের তরাই অঞ্চল", "সুন্দরবন বদ্বীপ অঞ্চল", "উপকূলীয় পূর্ব মেদিনীপুর"], answer: 0 },
+      { id: 12, section: "GK", q: "[Geography] ভারতের কোন রাজ্যে 'লোকটাক হ্রদ' অবস্থিত?", options: ["মণিপুর", "মিজোরাম", "নাগাল্যান্ড", "ত্রিপুরা"], answer: 0 },
+      { id: 13, section: "GK", q: "[Geography] '১০ ডিগ্রি চ্যানেল' কোন দুটি দ্বীপপুঞ্জকে পৃথক করেছে?", options: ["আন্দামান ও নিকোবর", "লাক্ষাদ্বীপ ও মিনিকয়", "ভারত ও শ্রীলঙ্কা", "ছোট আন্দামান ও গ্রেট নিকোবর"], answer: 0 },
+      { id: 14, section: "GK", q: "[Polity] ভারতীয় সংবিধানের কোন সংশোধনী আইনের মাধ্যমে 'Anti-Defection Law' (দশম তফসিল) যুক্ত হয়?", options: ["৪২তম সংশোধনী, ১৯৭৬", "৪৪তম সংশোধনী, ১৯৭৮", "৫২তম সংশোধনী, ১৯৮৫", "৬১তম সংশোধনী, ১৯৮৯"], answer: 2 },
+      { id: 15, section: "GK", q: "[Polity] সংবিধানের কোন অনুচ্ছেদে রাষ্ট্রপতিকে 'Ordinance' জারির ক্ষমতা দেওয়া হয়েছে?", options: ["Article 112", "Article 123", "Article 213", "Article 356"], answer: 1 },
+      { id: 16, section: "GK", q: "[Polity] রাজ্যপালের 'Ordinance' জারির ক্ষমতা সংবিধানের কোন অনুচ্ছেদে রয়েছে?", options: ["Article 213", "Article 123", "Article 161", "Article 352"], answer: 0 },
+      { id: 17, section: "GK", q: "[Polity] ভারতের সংবিধানে 'মৌলিক কর্তব্য' (Fundamental Duties) কোন দেশের সংবিধান থেকে নেওয়া হয়েছে?", options: ["সাবেক সোভিয়েত ইউনিয়ন (USSR)", "আমেরিকা (USA)", "আয়ারল্যান্ড", "কানাডা"], answer: 0 },
+      { id: 18, section: "GK", q: "[Polity] 'Finance Commission' গঠনের কথা সংবিধানের কোন অনুচ্ছেদে বলা আছে?", options: ["Article 280", "Article 324", "Article 352", "Article 368"], answer: 0 },
+      { id: 19, section: "GK", q: "[Polity] কোন সাংবিধানিক সংশোধনীতে ভোটাধিকারের বয়স ২১ থেকে কমিয়ে ১৮ বছর করা হয়?", options: ["৬১তম সংশোধনী, ১৯৮৯", "৪২তম সংশোধনী, ১৯৭৬", "৪৪তম সংশোধনী, ১৯৭৮", "৭৩তম সংশোধনী, ১৯৯২"], answer: 0 },
+      { id: 20, section: "GK", q: "[General Science] মানবদেহের কোন হরমোনটি রক্তে ক্যালসিয়ামের মাত্রা কমাতে সাহায্য করে?", options: ["Parathormone", "Calcitonin", "Aldosterone", "Thyroxine"], answer: 1 },
+      { id: 21, section: "GK", q: "[General Science] কোন আলোকীয় ধর্মের জন্য হীরে অত্যন্ত উজ্জ্বল দেখায়?", options: ["বিচ্ছুরণ", "অভ্যন্তরীণ পূর্ণ প্রতিফলন", "অপবর্তন", "ব্যতিচার"], answer: 1 },
+      { id: 22, section: "GK", q: "[General Science] কোশের কোন অঙ্গাণুকে 'Suicidal Bag' বা আত্মঘাতী থলি বলা হয়?", options: ["Lysosome", "Ribosome", "Golgi Body", "Mitochondria"], answer: 0 },
+      { id: 23, section: "GK", q: "[General Science] কোন ভিটামিনের অভাবে 'Pellagra' রোগ হয়?", options: ["Vitamin B3 (Niacin)", "Vitamin B1 (Thiamine)", "Vitamin B12", "Vitamin C"], answer: 0 },
+      { id: 24, section: "GK", q: "[General Science] তড়িৎ প্রবাহের SI একক কী এবং এর মাত্রা কোনটি?", options: ["Ampere, [I]", "Volt, [V]", "Ohm, [R]", "Coulomb, [Q]"], answer: 0 },
+      { id: 25, section: "GK", q: "[General Science] মানবদেহের কোন গ্রন্থিটি 'Master Gland' নামে পরিচিত?", options: ["পিটুইটারি গ্রন্থি", "থাইরয়েড গ্রন্থি", "অ্যাড্রিনাল গ্রন্থি", "অগ্ন্যাশয়"], answer: 0 },
+      { id: 26, section: "GK", q: "[General Science] জলের স্ফুটনাঙ্ক পাহাড়ের চূড়ায় সমুদ্রপৃষ্ঠের তুলনায় কেমন হয়?", options: ["কম হয়", "বেশি হয়", "একই থাকে", "চাপের ওপর নির্ভর করে না"], answer: 0 },
+      { id: 27, section: "GK", q: "[Current Affairs 2026] ২০২৬ সালের প্রেক্ষাপটে ভারতের ডিজিটাল পাবলিক ইনফ্রাস্ট্রাকচার ও মহাকাশ উদ্যোগে কোন সংস্থাটি মূল ভূমিকা পালন করে?", options: ["ISRO ও MeitY", "SEBI ও IRDAI", "NABARD ও SIDBI", "BARC ও DRDO"], answer: 0 },
+      { id: 28, section: "GK", q: "[Current Affairs 2026] ২০২৬ সালে ভারতের কোন শহর বা সংস্থা সবুজ শক্তি (Green Energy) ও স্মার্ট পরিকাঠামো উদ্যোগে বিশেষ গুরুত্ব পায়?", options: ["নয়াদিল্লি ও বেঙ্গালুরু", "শুধুমাত্র শিলং", "শুধুমাত্র পানাজি", "শুধুমাত্র ইম্ফল"], answer: 0 },
+      { id: 29, section: "GK", q: "[Current Affairs 2026] ২০২৬ সালে ভারতের জাতীয় শিক্ষানীতি ও স্কিল ডেভেলপমেন্ট কর্মসূচির মূল লক্ষ্য কোনটি?", options: ["আধুনিক প্রযুক্তি ও কর্মদক্ষতা বৃদ্ধি", "শুধুমাত্র কাগজভিত্তিক পরীক্ষা", "বিদেশি মুদ্রা নিয়ন্ত্রণ", "খনিজ উত্তোলন বৃদ্ধি"], answer: 0 },
+      { id: 30, section: "GK", q: "[Current Affairs 2026] ২০২৬ সালের আন্তর্জাতিক ক্রীড়া ও জলবায়ু শীর্ষ সম্মেলনে ভারতের প্রধান অবস্থান কোনটি?", options: ["টেকসই উন্নয়ন ও বহুপাক্ষিক সহযোগিতা", "একতরফা বাণিজ্য নিষেধাজ্ঞা", "মহাকাশ গবেষণা স্থগিতকরণ", "জীবাশ্ম জ্বালানি সম্প্রসারণ"], answer: 0 },
+      { id: 31, section: "GK", q: "[Current Affairs 2026] ২০২৬ সালের অর্থনৈতিক ও সামাজিক কল্যাণ প্রকল্পগুলোর মূল ফোকাস কোন খাতে?", options: ["স্বাস্থ্য, শিক্ষা ও গ্রামীণ পরিকাঠামো", "শুধুমাত্র সমুদ্র পরিবহন", "শুধুমাত্র খনিজ রপ্তানি", "শুধুমাত্র বিমানবন্দর নির্মাণ"], answer: 0 },
+      { id: 32, section: "GK", q: "[Static GK] ভারতের প্রথম 'Ramsar Site' কোন দুটি স্থান ছিল?", options: ["চিলকা হ্রদ ও কেওলাদেও জাতীয় উদ্যান", "লোকটাক হ্রদ ও সম্বর হ্রদ", "সুন্দরবন ও ভীতরকণিকা", "উলার হ্রদ ও কোলেরু হ্রদ"], answer: 0 },
+      { id: 33, section: "GK", q: "[Static GK] 'বক্সা ব্যাঘ্র প্রকল্প' পশ্চিমবঙ্গের কোন জেলায় অবস্থিত?", options: ["আলিপুরদুয়ার", "দার্জিলিং", "জলপাইগুড়ি", "কোচবিহার"], answer: 0 },
+      { id: 34, section: "GK", q: "[Static GK] আন্তর্জাতিক বিচারালয় (ICJ)-এর সদর দপ্তর কোথায় অবস্থিত?", options: ["দ্য হেগ (নেদারল্যান্ডস)", "জেনেভা (সুইজারল্যান্ড)", "নিউ ইয়র্ক (আমেরিকা)", "প্যারিস (ফ্রান্স)"], answer: 0 },
+      { id: 35, section: "GK", q: "[Static GK] ভারতের সর্বোচ্চ অসামরিক সম্মান কোনটি?", options: ["ভারতরত্ন", "পদ্মবিভূষণ", "পদ্মভূষণ", "পদ্মশ্রী"], answer: 0 },
+      { id: 36, section: "GK", q: "[Static GK] 'সত্রিয়া' কোন রাজ্যের শাস্ত্রীয় নৃত্য?", options: ["অসম", "মণিপুর", "ওড়িশা", "কেরল"], answer: 0 },
+      { id: 37, section: "GK", q: "[Static GK] বিশ্ব স্বাস্থ্য সংস্থা (WHO)-এর সদর দপ্তর কোথায় অবস্থিত?", options: ["জেনেভা", "লন্ডন", "ভিয়েনা", "রোম"], answer: 0 },
+      { id: 38, section: "GK", q: "[Static GK] 'চিপকো আন্দোলন' কোন বিষয়ের সাথে সম্পর্কিত?", options: ["বন ও বৃক্ষ সংরক্ষণ", "বাঁধ নির্মাণ বিরোধী আন্দোলন", "ভূমি সংস্কার", "সমবায় কৃষি"], answer: 0 },
+      { id: 39, section: "GK", q: "[Static GK] ভারতের প্রথম পারমাণবিক বিদ্যুৎ কেন্দ্র কোথায় স্থাপিত হয়?", options: ["তারাপুর (মহারাষ্ট্র)", "কাঁকড়াপাড়া (গুজরাট)", "রাওয়াতভাটা (রাজস্থান)", "কল্পক্কম (তামিলনাড়ু)"], answer: 0 },
+      { id: 40, section: "GK", q: "[Static GK] 'রবীন্দ্র সেতু' (হাওড়া ব্রিজ) কোন নদীর ওপর নির্মিত?", options: ["হুগলি নদী", "ভাগীরথী নদী", "দামোদর নদী", "রূপনারায়ণ নদী"], answer: 0 },
 
-    // Check if already blocked in this browser
-    try {
-      const savedBlock = localStorage.getItem(BLOCK_STORAGE_KEY);
-      if (savedBlock) {
-        const parsed = JSON.parse(savedBlock);
-        studentName = parsed.name || "";
-        studentPhone = parsed.phone || "";
-        showBlockedScreen(parsed.reason || "TAB_SWITCH_BLOCKED");
-      }
-    } catch (_) {}
+      // MATH (41 - 70): 30 Hard Math Questions
+      { id: 41, section: "MATH", q: "[Math #1] যদি x + (1/x) = √3 হয়, তবে x^6 + (1/x^6)-এর মান কত?", options: ["0", "2", "-2", "1"], answer: 2 },
+      { id: 42, section: "MATH", q: "[Math #2] একটি দ্রব্যের ক্রয়মূল্য বিক্রয়মূল্যের ৪/৫ অংশ হলে, লাভের শতকরা হার কত?", options: ["20%", "25%", "16.66%", "30%"], answer: 1 },
+      { id: 43, section: "MATH", q: "[Math #3] দুটি সংখ্যার গ.সা.গু. ও ল.সা.গু. যথাক্রমে 12 ও 144। একটি সংখ্যা 36 হলে অপর সংখ্যাটি কত?", options: ["48", "60", "72", "24"], answer: 0 },
+      { id: 44, section: "MATH", q: "[Math #4] চক্রবৃদ্ধি সুদে কোনো আসল ৩ বছরে ৮ গুণ হলে, কত বছরে আসল ১৬ গুণ হবে?", options: ["4 বছর", "5 বছর", "6 বছর", "9 বছর"], answer: 0 },
+      { id: 45, section: "MATH", q: "[Math #5] একটি ট্রেন 60 কিমি/ঘণ্টা বেগে চলে একটি 200 মিটার দীর্ঘ প্ল্যাটফর্ম 27 সেকেন্ডে অতিক্রম করে। ট্রেনটির দৈর্ঘ্য কত?", options: ["250 মিটার", "200 মিটার", "300 মিটার", "150 মিটার"], answer: 0 },
+      { id: 46, section: "MATH", q: "[Math #6] A একটি কাজ 12 দিনে এবং B ওই কাজ 18 দিনে করতে পারে। তারা একত্রে 4 দিন কাজ করার পর A চলে গেলে বাকি কাজ B কত দিনে করবে?", options: ["8 দিন", "6 দিন", "10 দিন", "12 দিন"], answer: 0 },
+      { id: 47, section: "MATH", q: "[Math #7] একটি বৃত্তের ব্যাসার্ধ 20% বৃদ্ধি পেলে, ক্ষেত্রফল শতকরা কত বৃদ্ধি পাবে?", options: ["44%", "40%", "20%", "48%"], answer: 0 },
+      { id: 48, section: "MATH", q: "[Math #8] 10% এবং 20% পরপর ছাড়ের সমতুল্য একক ছাড় কত শতাংশ?", options: ["28%", "30%", "25%", "32%"], answer: 0 },
+      { id: 49, section: "MATH", q: "[Math #9] কোনো সংখ্যার 35%-এর সাথে 130 যোগ করলে সংখ্যাটি পাওয়া যায়। সংখ্যাটি কত?", options: ["200", "240", "260", "300"], answer: 0 },
+      { id: 50, section: "MATH", q: "[Math #10] স্থির জলে নৌকার বেগ 10 কিমি/ঘণ্টা এবং স্রোতের বেগ 4 কিমি/ঘণ্টা। স্রোতের অনুকূলে 42 কিমি যেতে কত সময় লাগবে?", options: ["3 ঘণ্টা", "7 ঘণ্টা", "4.2 ঘণ্টা", "6 ঘণ্টা"], answer: 0 },
+      { id: 51, section: "MATH", q: "[Math #11] তিনটি ক্রমিক যুগ্ম সংখ্যার সমষ্টি 78 হলে, ক্ষুদ্রতম সংখ্যাটি কত?", options: ["24", "26", "22", "28"], answer: 0 },
+      { id: 52, section: "MATH", q: "[Math #12] 1/2 : 1/3 : 1/4 অনুপাতটিকে পূর্ণসংখ্যার অনুপাতে প্রকাশ করলে কী হবে?", options: ["6 : 4 : 3", "2 : 3 : 4", "4 : 6 : 3", "3 : 4 : 6"], answer: 0 },
+      { id: 53, section: "MATH", q: "[Math #13] 15টি সংখ্যার গড় 20। প্রথম 8টির গড় 18 এবং শেষ 8টির গড় 23 হলে, 8ম সংখ্যাটি কত?", options: ["28", "24", "26", "30"], answer: 0 },
+      { id: 54, section: "MATH", q: "[Math #14] বার্ষিক কত শতাংশ সরল সুদে কোনো আসল 8 বছরে দ্বিগুণ হবে?", options: ["12.5%", "10%", "15%", "8%"], answer: 0 },
+      { id: 55, section: "MATH", q: "[Math #15] একটি আয়তক্ষেত্রের দৈর্ঘ্য 25% বৃদ্ধি পেলে, প্রস্থ শতকরা কত কমালে ক্ষেত্রফল অপরিবর্তিত থাকবে?", options: ["20%", "25%", "16%", "15%"], answer: 0 },
+      { id: 56, section: "MATH", q: "[Math #16] √(72 + √(72 + √(72 + ...))) -এর মান কত?", options: ["9", "8", "6", "12"], answer: 0 },
+      { id: 57, section: "MATH", q: "[Math #17] 2^20 + 2^20 + 2^20 + 2^20 সমান কত?", options: ["2^22", "2^80", "8^20", "2^24"], answer: 0 },
+      { id: 58, section: "MATH", q: "[Math #18] একটি ত্রিভুজের কোণগুলোর অনুপাত 2 : 3 : 4 হলে, বৃহত্তম কোণটি কত ডিগ্রি?", options: ["80°", "60°", "40°", "100°"], answer: 0 },
+      { id: 59, section: "MATH", q: "[Math #19] 0.125-এর বর্গমূল কত?", options: ["0.3535 প্রায়", "0.25", "0.05", "0.5"], answer: 0 },
+      { id: 60, section: "MATH", q: "[Math #20] A ও B একটি ব্যবসায় 3 : 5 অনুপাতে মূলধন বিনিয়োগ করে। বছর শেষে মোট লাভ 1600 টাকা হলে B-এর লভ্যাংশ কত?", options: ["1000 টাকা", "600 টাকা", "800 টাকা", "1200 টাকা"], answer: 0 },
+      { id: 61, section: "MATH", q: "[Math #21] দুটি সংখ্যার অনুপাত 4 : 5 এবং তাদের সমষ্টি 180 হলে, সংখ্যা দুটির পার্থক্য কত?", options: ["20", "40", "15", "25"], answer: 0 },
+      { id: 62, section: "MATH", q: "[Math #22] একটি ঘনকের প্রতিটি বাহু দ্বিগুণ করলে, আয়তন কত গুণ হবে?", options: ["8 গুণ", "4 গুণ", "2 গুণ", "6 গুণ"], answer: 0 },
+      { id: 63, section: "MATH", q: "[Math #23] 1 থেকে 50 পর্যন্ত স্বাভাবিক সংখ্যাগুলোর গড় কত?", options: ["25.5", "25", "26", "24.5"], answer: 0 },
+      { id: 64, section: "MATH", q: "[Math #24] (0.04)^1.5 -এর মান কত?", options: ["0.008", "0.08", "0.8", "0.0008"], answer: 0 },
+      { id: 65, section: "MATH", q: "[Math #25] একটি পরীক্ষায় 60% ছাত্র ইংরেজিতে এবং 70% ছাত্র গণিতে পাস করে, 20% উভয় বিষয়ে ফেল করে। উভয় বিষয়ে পাসের হার কত?", options: ["50%", "40%", "30%", "60%"], answer: 0 },
+      { id: 66, section: "MATH", q: "[Math #26] 12 জন পুরুষ বা 18 জন মহিলা একটি কাজ 14 দিনে করতে পারে। 8 জন পুরুষ ও 16 জন মহিলা কাজটি কত দিনে করবে?", options: ["9 দিন", "12 দিন", "8 দিন", "10 দিন"], answer: 0 },
+      { id: 67, section: "MATH", q: "[Math #27] দুটি সংখ্যার গুণফল 1575 এবং ভাগফল 9/7 হলে, ছোট সংখ্যাটি কত?", options: ["35", "45", "25", "40"], answer: 0 },
+      { id: 68, section: "MATH", q: "[Math #28] একটি দ্রব্য 840 টাকায় বিক্রি করলে 20% লাভ হয়। দ্রব্যটির ক্রয়মূল্য কত?", options: ["700 টাকা", "672 টাকা", "720 টাকা", "750 টাকা"], answer: 0 },
+      { id: 69, section: "MATH", q: "[Math #29] 3x - 4y = 5 এবং xy = 2 হলে, 9x^2 + 16y^2 -এর মান কত?", options: ["73", "25", "49", "61"], answer: 0 },
+      { id: 70, section: "MATH", q: "[Math #30] একটি সমকোণী ত্রিভুজের অতিভুজ 13 সেমি এবং একটি বাহু 5 সেমি হলে, ত্রিভুজটির ক্ষেত্রফল কত বর্গসেমি?", options: ["30", "65", "60", "26"], answer: 0 },
+
+      // ENGLISH (71 - 100): 30 Hard English Questions
+      { id: 71, section: "ENG", q: "[English #1] Choose the correct synonym of 'EPHEMERAL':", options: ["Permanent", "Transient", "Abundant", "Obscure"], answer: 1 },
+      { id: 72, section: "ENG", q: "[English #2] Identify the error part: 'No sooner had he arrived than the train starts.'", options: ["No sooner had he", "arrived than", "the train starts", "No error"], answer: 2 },
+      { id: 73, section: "ENG", q: "[English #3] One word substitution: 'A person who preaches religion and is considered to be in moral authority' —", options: ["Ascetic", "Cleric", "Stoic", "Cynic"], answer: 1 },
+      { id: 74, section: "ENG", q: "[English #4] Choose the correct antonym of 'OBDURATE':", options: ["Stubborn", "Yielding", "Adamant", "Resolute"], answer: 1 },
+      { id: 75, section: "ENG", q: "[English #5] Idiom meaning: 'To bite the bullet' —", options: ["To avoid a fight", "To face a difficult situation with courage", "To criticize harshly", "To leave suddenly"], answer: 1 },
+      { id: 76, section: "ENG", q: "[English #6] Choose the correct synonym of 'PERNICIOUS':", options: ["Harmful", "Beneficial", "Gentle", "Harmless"], answer: 0 },
+      { id: 77, section: "ENG", q: "[English #7] Choose the correct antonym of 'MITIGATE':", options: ["Aggravate", "Alleviate", "Ease", "Soothe"], answer: 0 },
+      { id: 78, section: "ENG", q: "[English #8] Fill in the blank: 'Scarcely had the bell rung ___ the students left.'", options: ["when", "than", "then", "while"], answer: 0 },
+      { id: 79, section: "ENG", q: "[English #9] Idiom meaning: 'A blessing in disguise' —", options: ["Something good that seemed bad at first", "A hidden curse", "An expected reward", "A costly mistake"], answer: 0 },
+      { id: 80, section: "ENG", q: "[English #10] One word substitution: 'A speech made without preparation' —", options: ["Extempore", "Soliloquy", "Monologue", "Epilogue"], answer: 0 },
+      { id: 81, section: "ENG", q: "[English #11] Choose the correctly spelt word:", options: ["Surveillance", "Surveilance", "Surveillence", "Surveilence"], answer: 0 },
+      { id: 82, section: "ENG", q: "[English #12] Choose the correct synonym of 'CANDID':", options: ["Frank", "Deceitful", "Vague", "Cunning"], answer: 0 },
+      { id: 83, section: "ENG", q: "[English #13] Choose the correct antonym of 'BENEVOLENT':", options: ["Malevolent", "Kind", "Generous", "Compassionate"], answer: 0 },
+      { id: 84, section: "ENG", q: "[English #14] Fill in the blank: 'He is senior ___ me in service.'", options: ["to", "than", "from", "over"], answer: 0 },
+      { id: 85, section: "ENG", q: "[English #15] Idiom meaning: 'To burn the midnight oil' —", options: ["To study or work late into the night", "To waste money", "To destroy evidence", "To sleep early"], answer: 0 },
+      { id: 86, section: "ENG", q: "[English #16] One word substitution: 'One who knows everything' —", options: ["Omniscient", "Omnipotent", "Omnipresent", "Altruist"], answer: 0 },
+      { id: 87, section: "ENG", q: "[English #17] Identify the error part: 'Each of the boys have submitted their project.'", options: ["Each of the boys", "have submitted", "their project", "No error"], answer: 1 },
+      { id: 88, section: "ENG", q: "[English #18] Choose the correct synonym of 'AMBIGUOUS':", options: ["Unclear", "Clear", "Certain", "Definite"], answer: 0 },
+      { id: 89, section: "ENG", q: "[English #19] Choose the correct antonym of 'FRUGAL':", options: ["Extravagant", "Thrifty", "Economical", "Prudent"], answer: 0 },
+      { id: 90, section: "ENG", q: "[English #20] Fill in the blank: 'I wish I ___ a bird.'", options: ["were", "was", "am", "be"], answer: 0 },
+      { id: 91, section: "ENG", q: "[English #21] Idiom meaning: 'Once in a blue moon' —", options: ["Very rarely", "Every night", "Very often", "At midnight"], answer: 0 },
+      { id: 92, section: "ENG", q: "[English #22] One word substitution: 'A hater of mankind' —", options: ["Misanthrope", "Philanthropist", "Optimist", "Fatalist"], answer: 0 },
+      { id: 93, section: "ENG", q: "[English #23] Choose the correctly spelt word:", options: ["Accommodation", "Accomodation", "Acommodation", "Acomodation"], answer: 0 },
+      { id: 94, section: "ENG", q: "[English #24] Choose the correct synonym of 'LACONIC':", options: ["Concise", "Wordy", "Talkative", "Verbose"], answer: 0 },
+      { id: 95, section: "ENG", q: "[English #25] Choose the correct antonym of 'TRANSPARENT':", options: ["Opaque", "Lucid", "Clear", "Translucent"], answer: 0 },
+      { id: 96, section: "ENG", q: "[English #26] Fill in the blank: 'The train had left before I ___ the station.'", options: ["reached", "reach", "had reached", "was reaching"], answer: 0 },
+      { id: 97, section: "ENG", q: "[English #27] Idiom meaning: 'To turn over a new leaf' —", options: ["To start afresh in a better way", "To read a book", "To run away", "To repeat a mistake"], answer: 0 },
+      { id: 98, section: "ENG", q: "[English #28] One word substitution: 'Incapable of being corrected' —", options: ["Incorrigible", "Inaudible", "Invisible", "illegible"], answer: 0 },
+      { id: 99, section: "ENG", q: "[English #29] Identify the error part: 'Neither the teacher nor the students was present.'", options: ["Neither the teacher", "nor the students", "was present", "No error"], answer: 2 },
+      { id: 100, section: "ENG", q: "[English #30] Choose the correct synonym of 'ZEALOUS':", options: ["Enthusiastic", "Indifferent", "Apathetic", "Lazy"], answer: 0 }
+    ];
 
     function startExam() {
-      if (examBlocked) return;
+      studentName = document.getElementById("studentName").value.trim();
+      studentMobile = document.getElementById("studentMobile").value.trim();
 
-      const nameInput = document.getElementById("studentNameInput");
-      const phoneInput = document.getElementById("studentPhoneInput");
-      const nameErr = document.getElementById("nameError");
-      const phoneErr = document.getElementById("phoneError");
-
-      const nameVal = nameInput.value.trim();
-      const phoneVal = phoneInput.value.replace(/\D/g, "").trim();
-
-      let valid = true;
-      if (!nameVal) {
-        nameErr.classList.remove("hidden");
-        if (valid) nameInput.focus();
-        valid = false;
-      } else {
-        nameErr.classList.add("hidden");
+      if (!studentName || studentMobile.length < 10) {
+        alert("সঠিক নাম এবং অন্তত ১০ সংখ্যার মোবাইল নম্বর দাও।");
+        return;
       }
 
-      if (!/^[6-9]\d{9}$/.test(phoneVal)) {
-        phoneErr.classList.remove("hidden");
-        if (valid) phoneInput.focus();
-        valid = false;
-      } else {
-        phoneErr.classList.add("hidden");
-      }
-
-      if (!valid) return;
-
-      studentName = nameVal;
-      studentPhone = phoneVal;
-      examSubmitted = false;
-      tabSwitchCount = 0;
-      userAnswers = {};
-      reviewMarks = {};
-      visitedQuestions = {};
-      timeRemaining = 90 * 60;
-      currentIndex = 0;
-
-      document.getElementById("displayStudentName").textContent = studentName;
-      document.getElementById("displayStudentPhone").textContent = studentPhone;
+      examStarted = true;
       document.getElementById("startScreen").classList.add("hidden");
-      document.getElementById("resultScreen").classList.add("hidden");
       document.getElementById("examScreen").classList.remove("hidden");
-      document.getElementById("examHeaderControls").classList.remove("hidden");
-      document.getElementById("examHeaderControls").classList.add("flex");
+      renderQuestions();
 
-      renderQuestion(0);
-      renderPalette();
-      startTimer();
-    }
-
-    function startTimer() {
-      clearInterval(timerInterval);
-      document.getElementById("timerDisplay").textContent = formatTime(timeRemaining);
       timerInterval = setInterval(() => {
-        timeRemaining--;
-        document.getElementById("timerDisplay").textContent = formatTime(Math.max(0, timeRemaining));
-        if (timeRemaining <= 0) {
-          clearInterval(timerInterval);
-          finalizeExam();
+        if (examFinished) return;
+        timeLeft--;
+        updateTimerUI();
+        if (timeLeft <= 0) {
+          finishExam(false);
         }
       }, 1000);
     }
 
-    // 1st tab switch = Warning modal; 2nd tab switch = Block & log to Google Sheet
-    document.addEventListener("visibilitychange", () => {
-      if (document.hidden && !examSubmitted && !examBlocked && studentName) {
-        tabSwitchCount++;
-        if (tabSwitchCount === 1) {
-          document.getElementById("warningModal").classList.remove("hidden");
-          document.getElementById("warningModal").classList.add("flex");
-        } else if (tabSwitchCount >= 2) {
-          const reason = "TAB_SWITCH_2_TIMES";
-          try {
-            localStorage.setItem(BLOCK_STORAGE_KEY, JSON.stringify({
-              name: studentName,
-              phone: studentPhone,
-              reason: reason
-            }));
-          } catch (_) {}
+    function updateTimerUI() {
+      const mins = Math.floor(timeLeft / 60);
+      const secs = timeLeft % 60;
+      document.getElementById("timerBox").textContent =
+        `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
 
-          sendResultToGoogleSheet({
-            timestamp: new Date().toISOString(),
-            name: studentName,
-            phone: studentPhone,
-            status: "BLOCKED",
-            reasonOrScore: reason,
-            correct: 0,
-            wrong: 0,
-            unattempted: 100,
-            subjectSummary: "BLOCKED due to repeated tab switching"
-          });
+    function setFilter(sec) {
+      currentFilter = sec;
+      currentPage = 0;
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.getElementById("tab-" + sec).classList.add("active");
+      renderQuestions();
+    }
 
-          showBlockedScreen(reason);
-        }
+    function getFilteredQuestions() {
+      if (currentFilter === "ALL") return questions;
+      return questions.filter(q => q.section === currentFilter);
+    }
+
+    function renderQuestions() {
+      const list = getFilteredQuestions();
+      const start = currentPage * perPage;
+      const slice = list.slice(start, start + perPage);
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+
+      slice.forEach(item => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+
+        let optsHtml = "";
+        item.options.forEach((opt, idx) => {
+          const checked = userAnswers[item.id] === idx ? "checked" : "";
+          optsHtml += `
+            <label class="opt-label">
+              <input type="radio" name="q_${item.id}" value="${idx}" ${checked}
+                onchange="selectAnswer(${item.id}, ${idx})" />
+              ${opt}
+            </label>
+          `;
+        });
+
+        card.innerHTML = `
+          <div class="q-meta">Question ${item.id} (${item.section})</div>
+          <div class="q-text">${item.q}</div>
+          ${optsHtml}
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function selectAnswer(qId, optIdx) {
+      userAnswers[qId] = optIdx;
+    }
+
+    function nextPage() {
+      const list = getFilteredQuestions();
+      if ((currentPage + 1) * perPage < list.length) {
+        currentPage++;
+        renderQuestions();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function prevPage() {
+      if (currentPage > 0) {
+        currentPage--;
+        renderQuestions();
+        window.scrollTo(0, 0);
+      }
+    }
+
+    function registerScreenChangeCheat() {
+      if (!examStarted || examFinished || ignoreNextVisibility) return;
+
+      const now = Date.now();
+      if (now - lastCheatTime < 1500) return;
+      lastCheatTime = now;
+
+      cheatCount++;
+      const banner = document.getElementById("cheatBanner");
+      banner.classList.remove("hidden");
+
+      if (cheatCount === 1) {
+        banner.textContent = "সতর্কবার্তা (১/২): ট্যাব বা স্ক্রিন পরিবর্তন হয়েছে! আর একবার করলে পরীক্ষা বাতিল ও ব্লক হয়ে যাবে।";
+        ignoreNextVisibility = true;
+        alert("সতর্কবার্তা (১/২): অন্য ট্যাব বা স্ক্রিনে যাবে না। দ্বিতীয়বার হলে পরীক্ষা বাতিল হবে।");
+        setTimeout(() => { ignoreNextVisibility = false; }, 1200);
+      } else if (cheatCount >= 2) {
+        finishExam(true);
+      }
+    }
+
+    document.addEventListener("visibilitychange", function () {
+      if (document.visibilityState === "hidden" && !document.hasFocus()) {
+        registerScreenChangeCheat();
       }
     });
 
-    function closeWarningModal() {
-      document.getElementById("warningModal").classList.add("hidden");
-      document.getElementById("warningModal").classList.remove("flex");
-    }
+    window.addEventListener("pagehide", function () {
+      if (examStarted && !examFinished) {
+        registerScreenChangeCheat();
+      }
+    });
 
-    function filterSection(sec) {
-      activeSectionFilter = sec;
-      ["ALL", "ENG", "GK", "MATH"].forEach(id => {
-        const btn = document.getElementById("tab-" + id);
-        if (id === sec) {
-          btn.className = "section-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold bg-indigo-900 text-white transition cursor-pointer";
+    function calculateScore() {
+      let correct = 0;
+      let wrong = 0;
+      let unattempted = 0;
+
+      questions.forEach(q => {
+        if (userAnswers[q.id] === undefined) {
+          unattempted++;
+        } else if (userAnswers[q.id] === q.answer) {
+          correct++;
         } else {
-          btn.className = "section-tab px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition cursor-pointer";
+          wrong++;
         }
       });
 
-      if (sec !== "ALL") {
-        const firstIdx = questionsData.findIndex(q => q.section === sec);
-        if (firstIdx !== -1) {
-          renderQuestion(firstIdx);
-        }
-      }
-      renderPalette();
+      const rawScore = (correct * MARKS_PER_Q) - (wrong * NEGATIVE_MARK);
+      const finalScore = Math.max(0, Number(rawScore.toFixed(2)));
+      return { score: finalScore, correct, wrong, unattempted };
     }
 
-    function renderQuestion(index) {
-      if (index < 0 || index >= questionsData.length) return;
-      currentIndex = index;
-      const q = questionsData[index];
-      visitedQuestions[q.id] = true;
-
-      document.getElementById("qNumberBadge").textContent = `প্রশ্ন ${q.id} / ১০০`;
-      document.getElementById("qSectionBadge").textContent = q.sectionName;
-
-      const qTextEl = document.getElementById("questionText");
-      qTextEl.textContent = `${q.id}. ${q.question}`;
-      qTextEl.className = q.section === "ENG"
-        ? "text-base sm:text-lg font-semibold text-slate-900 leading-relaxed eng-text"
-        : "text-base sm:text-lg font-semibold text-slate-900 leading-relaxed";
-
-      const optLabels = ["A", "B", "C", "D"];
-      const container = document.getElementById("optionsContainer");
-      container.innerHTML = "";
-
-      q.options.forEach((opt, idx) => {
-        const isSelected = userAnswers[q.id] === idx;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => selectOption(q.id, idx);
-        btn.className = `w-full text-left px-4 py-3 rounded-xl border transition flex items-center gap-3 cursor-pointer ${
-          isSelected
-            ? "bg-indigo-50 border-indigo-600 ring-2 ring-indigo-200 text-indigo-950 font-semibold"
-            : "bg-white border-slate-300 hover:bg-slate-50 hover:border-slate-400 text-slate-800"
-        } ${q.section === "ENG" ? "eng-text" : ""}`;
-
-        btn.innerHTML = `
-          <span class="w-7 h-7 rounded-lg flex items-center justify-center text-xs font-bold shrink-0 ${
-            isSelected ? "bg-indigo-900 text-white" : "bg-slate-100 text-slate-700 border border-slate-300"
-          }">${optLabels[idx]}</span>
-          <span class="text-sm sm:text-base">${opt}</span>
-        `;
-        container.appendChild(btn);
-      });
-
-      document.getElementById("prevBtn").disabled = currentIndex === 0;
-      renderPalette();
-    }
-
-    function selectOption(qId, optIdx) {
-      userAnswers[qId] = optIdx;
-      renderQuestion(currentIndex);
-    }
-
-    function clearResponse() {
-      const q = questionsData[currentIndex];
-      delete userAnswers[q.id];
-      delete reviewMarks[q.id];
-      renderQuestion(currentIndex);
-    }
-
-    function prevQuestion() {
-      if (currentIndex > 0) {
-        renderQuestion(currentIndex - 1);
-      }
-    }
-
-    function saveAndNext() {
-      if (currentIndex < questionsData.length - 1) {
-        renderQuestion(currentIndex + 1);
-      }
-    }
-
-    function markForReviewAndNext() {
-      const q = questionsData[currentIndex];
-      reviewMarks[q.id] = true;
-      if (currentIndex < questionsData.length - 1) {
-        renderQuestion(currentIndex + 1);
-      } else {
-        renderPalette();
-      }
-    }
-
-    function renderPalette() {
-      const grid = document.getElementById("paletteGrid");
-      grid.innerHTML = "";
-
-      let answeredCount = 0;
-      let notAnsweredCount = 0;
-      let reviewCount = 0;
-      let notVisitedCount = 0;
-
-      questionsData.forEach((q, idx) => {
-        const isAns = userAnswers[q.id] !== undefined;
-        const isRev = Boolean(reviewMarks[q.id]);
-        const isVis = Boolean(visitedQuestions[q.id]);
-
-        if (isAns) answeredCount++;
-        if (isRev) reviewCount++;
-        if (!isVis) {
-          notVisitedCount++;
-        } else if (!isAns) {
-          notAnsweredCount++;
-        }
-
-        if (activeSectionFilter !== "ALL" && q.section !== activeSectionFilter) return;
-
-        let colorClass = "bg-slate-200 text-slate-700 border-slate-300 hover:bg-slate-300";
-        if (isRev) {
-          colorClass = "bg-purple-600 text-white border-purple-700 hover:bg-purple-700";
-        } else if (isAns) {
-          colorClass = "bg-emerald-500 text-white border-emerald-600 hover:bg-emerald-600";
-        } else if (isVis) {
-          colorClass = "bg-rose-500 text-white border-rose-600 hover:bg-rose-600";
-        }
-
-        const isCurrent = idx === currentIndex;
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => renderQuestion(idx);
-        btn.className = `h-9 rounded-lg border text-xs font-bold transition cursor-pointer ${colorClass} ${
-          isCurrent ? "ring-2 ring-amber-400 ring-offset-1" : ""
-        }`;
-        btn.textContent = q.id;
-        grid.appendChild(btn);
-      });
-
-      document.getElementById("answeredCounter").textContent = `${answeredCount} / 100 Answered`;
-      document.getElementById("countAnswered").textContent = answeredCount;
-      document.getElementById("countNotAnswered").textContent = notAnsweredCount;
-      document.getElementById("countReview").textContent = reviewCount;
-      document.getElementById("countNotVisited").textContent = notVisitedCount;
-    }
-
-    function openSubmitModal() {
-      const ansCount = Object.keys(userAnswers).length;
-      document.getElementById("modalAnsweredCount").textContent = ansCount;
-      document.getElementById("modalUnansweredCount").textContent = 100 - ansCount;
-      document.getElementById("submitModal").classList.remove("hidden");
-      document.getElementById("submitModal").classList.add("flex");
-    }
-
-    function closeSubmitModal() {
-      document.getElementById("submitModal").classList.add("hidden");
-      document.getElementById("submitModal").classList.remove("flex");
-    }
-
-    async function sendResultToGoogleSheet(payload) {
-      if (!GOOGLE_SCRIPT_URL || !GOOGLE_SCRIPT_URL.startsWith("https://script.google.com/")) {
-        return false;
-      }
-      try {
-        await fetch(GOOGLE_SCRIPT_URL, {
-          method: "POST",
-          mode: "no-cors",
-          headers: { "Content-Type": "text/plain;charset=utf-8" },
-          body: JSON.stringify(payload)
-        });
-        return true;
-      } catch (e) {
-        return false;
-      }
-    }
-
-    function finalizeExam() {
-      if (examSubmitted || examBlocked) return;
-      examSubmitted = true;
+    function finishExam(isBlockedByCheat) {
+      if (examFinished) return;
+      examFinished = true;
       clearInterval(timerInterval);
-      closeSubmitModal();
-
-      let totalCorrect = 0;
-      let totalWrong = 0;
-      let totalUnattempted = 0;
-
-      const secStats = {
-        ENG: { label: "বিভাগ – A : English", total: 30, correct: 0, wrong: 0, unattempted: 0, score: 0 },
-        GK: { label: "বিভাগ – B : সাধারণ জ্ঞান", total: 40, correct: 0, wrong: 0, unattempted: 0, score: 0 },
-        MATH: { label: "বিভাগ – C : পাটিগণিত", total: 30, correct: 0, wrong: 0, unattempted: 0, score: 0 }
-      };
-
-      questionsData.forEach(q => {
-        const chosen = userAnswers[q.id];
-        const st = secStats[q.section];
-        if (chosen === undefined) {
-          totalUnattempted++;
-          st.unattempted++;
-        } else if (chosen === q.answer) {
-          totalCorrect++;
-          st.correct++;
-          st.score += 1;
-        } else {
-          totalWrong++;
-          st.wrong++;
-          st.score -= 0.25;
-        }
-      });
-
-      const attempted = totalCorrect + totalWrong;
-      const negDeducted = totalWrong * 0.25;
-      const finalScore = totalCorrect - negDeducted;
-      const accuracy = attempted > 0 ? ((totalCorrect / attempted) * 100).toFixed(1) : "0.0";
-
-      const subjectSummary = `ENG: ${secStats.ENG.score.toFixed(2)}/30 | GK: ${secStats.GK.score.toFixed(2)}/40 | MATH: ${secStats.MATH.score.toFixed(2)}/30 | Unattempted: ${totalUnattempted} | Negative: ${negDeducted.toFixed(2)}`;
-
-      sendResultToGoogleSheet({
-        timestamp: new Date().toISOString(),
-        name: studentName,
-        phone: studentPhone,
-        status: "SUBMITTED",
-        reasonOrScore: finalScore.toFixed(2),
-        score: finalScore.toFixed(2),
-        correct: totalCorrect,
-        wrong: totalWrong,
-        unattempted: totalUnattempted,
-        subjectSummary: subjectSummary
-      }).then(ok => {
-        const syncEl = document.getElementById("sheetSyncStatusText");
-        if (syncEl) {
-          syncEl.textContent = ok
-            ? "ফলাফল গণনা সম্পন্ন হয়েছে এবং Google Sheet-এ পাঠানো হয়েছে।"
-            : "ফলাফল গণনা সম্পন্ন হয়েছে (Sheet সিঙ্ক অফলাইন/পেন্ডিং)।";
-        }
-      });
 
       document.getElementById("examScreen").classList.add("hidden");
-      document.getElementById("examHeaderControls").classList.add("hidden");
-      document.getElementById("examHeaderControls").classList.remove("flex");
-      document.getElementById("resultScreen").classList.remove("hidden");
 
-      document.getElementById("resStudentName").textContent = studentName;
-      document.getElementById("resStudentPhone").textContent = studentPhone;
-      document.getElementById("resFinalScore").textContent = `${finalScore.toFixed(2)} / 100`;
-      document.getElementById("resAttempted").textContent = attempted;
-      document.getElementById("resCorrect").textContent = totalCorrect;
-      document.getElementById("resWrong").textContent = totalWrong;
-      document.getElementById("resUnattempted").textContent = totalUnattempted;
-      document.getElementById("resNegDeducted").textContent = `-${negDeducted.toFixed(2)}`;
-      document.getElementById("resAccuracy").textContent = `${accuracy}%`;
+      const stats = isBlockedByCheat
+        ? { score: 0, correct: 0, wrong: 0, unattempted: questions.length }
+        : calculateScore();
 
-      const tbody = document.getElementById("sectionBreakdownBody");
-      tbody.innerHTML = "";
-      ["ENG", "GK", "MATH"].forEach(code => {
-        const s = secStats[code];
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td class="py-3 px-4 font-semibold text-slate-900">${s.label}</td>
-          <td class="py-3 px-4 text-center">${s.total}</td>
-          <td class="py-3 px-4 text-center text-emerald-700 font-bold">${s.correct}</td>
-          <td class="py-3 px-4 text-center text-rose-700 font-bold">${s.wrong}</td>
-          <td class="py-3 px-4 text-center text-slate-600">${s.unattempted}</td>
-          <td class="py-3 px-4 text-right font-bold text-indigo-950 font-eng">${s.score.toFixed(2)} / ${s.total}</td>
-        `;
-        tbody.appendChild(tr);
-      });
+      sendToGoogleSheet(stats);
 
-      filterReview("ALL");
-      window.scrollTo({ top: 0, behavior: "smooth" });
+      if (isBlockedByCheat) {
+        document.getElementById("blockedScreen").classList.remove("hidden");
+      } else {
+        document.getElementById("resultScreen").classList.remove("hidden");
+        document.getElementById("resSummary").innerHTML =
+          `<b>নাম:</b> ${studentName} | <b>মোবাইল:</b> ${studentMobile}<br>` +
+          `<b>Score:</b> ${stats.score} / 100 | <b>Correct:</b> ${stats.correct} | ` +
+          `<b>Wrong:</b> ${stats.wrong} | <b>Unattempted:</b> ${stats.unattempted}`;
+        document.getElementById("resSheetStatus").textContent =
+          "তোমার রেজাল্ট Google Sheet-এ পাঠানো হচ্ছে...";
+      }
     }
 
-    function filterReview(mode) {
-      lastReviewFilter = mode;
-      ["ALL", "CORRECT", "WRONG", "UNATTEMPTED"].forEach(m => {
-        const btn = document.getElementById("rev-" + m);
-        if (m === mode) {
-          btn.className = "rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-900 text-white cursor-pointer";
-        } else {
-          btn.className = "rev-filter-btn px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 text-slate-700 border border-slate-200 cursor-pointer";
+    function sendToGoogleSheet(stats) {
+      fetch(APPS_SCRIPT_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: studentName,
+          mobile: studentMobile,
+          score: stats.score,
+          correct: stats.correct,
+          wrong: stats.wrong,
+          unattempted: stats.unattempted,
+          cheatCount: cheatCount
+        })
+      }).then(() => {
+        const statusEl = document.getElementById("resSheetStatus");
+        if (statusEl) {
+          statusEl.textContent = "রেজাল্ট সফলভাবে Google Sheet-এ সেভ হয়েছে।";
+        }
+      }).catch(() => {
+        const statusEl = document.getElementById("resSheetStatus");
+        if (statusEl) {
+          statusEl.textContent = "নেটওয়ার্ক চেক করো, ডেটা পাঠাতে সমস্যা হয়েছে।";
         }
       });
-
-      const list = document.getElementById("solutionsList");
-      list.innerHTML = "";
-      const optLabels = ["A", "B", "C", "D"];
-
-      questionsData.forEach(q => {
-        const chosen = userAnswers[q.id];
-        let qStatus = "UNATTEMPTED";
-        if (chosen !== undefined) {
-          qStatus = chosen === q.answer ? "CORRECT" : "WRONG";
-        }
-
-        if (mode !== "ALL" && qStatus !== mode) return;
-
-        let badgeHtml = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-slate-200 text-slate-700">Unattempted (0)</span>`;
-        if (qStatus === "CORRECT") {
-          badgeHtml = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-emerald-100 text-emerald-800">Correct (+1)</span>`;
-        } else if (qStatus === "WRONG") {
-          badgeHtml = `<span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-rose-100 text-rose-800">Wrong (-0.25)</span>`;
-        }
-
-        const userAnswerText = chosen !== undefined ? `${optLabels[chosen]}. ${q.options[chosen]}` : "উত্তর দেওয়া হয়নি";
-        const correctAnswerText = `${optLabels[q.answer]}. ${q.options[q.answer]}`;
-
-        const card = document.createElement("div");
-        card.className = "border border-slate-200 rounded-xl p-4 bg-slate-50/40 space-y-2";
-        card.innerHTML = `
-          <div class="flex flex-wrap items-center justify-between gap-2">
-            <span class="text-xs font-bold text-indigo-900">${q.sectionName} • প্রশ্ন #${q.id}</span>
-            ${badgeHtml}
-          </div>
-          <p class="font-semibold text-slate-900 text-sm sm:text-base ${q.section === "ENG" ? "eng-text" : ""}">${q.id}. ${q.question}</p>
-          <div class="text-xs sm:text-sm space-y-1 ${q.section === "ENG" ? "eng-text" : ""}">
-            <div>তোমার উত্তর: <strong class="${qStatus === "CORRECT" ? "text-emerald-700" : qStatus === "WRONG" ? "text-rose-700" : "text-slate-600"}">${userAnswerText}</strong></div>
-            <div>সঠিক উত্তর: <strong class="text-emerald-800">${correctAnswerText}</strong></div>
-          </div>
-          <p class="text-xs sm:text-sm text-slate-700 bg-white border border-slate-200 rounded-lg p-3">
-            <strong>ব্যাখ্যা:</strong> ${q.explanation}
-          </p>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    function retakeExam() {
-      if (examBlocked) return;
-      clearInterval(timerInterval);
-      examSubmitted = false;
-      document.getElementById("resultScreen").classList.add("hidden");
-      document.getElementById("startScreen").classList.remove("hidden");
-      document.getElementById("studentNameInput").value = studentName;
-      document.getElementById("studentPhoneInput").value = studentPhone;
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
   </script>
 </body>

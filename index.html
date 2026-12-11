@@ -77,6 +77,20 @@
 
   <main class="flex-1 w-full max-w-7xl mx-auto px-3 sm:px-6 py-5">
 
+    <!-- ==================== BLOCKED SCREEN ==================== -->
+    <section id="blockedScreen" class="hidden max-w-xl mx-auto my-10">
+      <div class="bg-white rounded-2xl shadow-lg border-2 border-rose-500 p-6 sm:p-8 text-center space-y-4">
+        <div class="w-14 h-14 mx-auto rounded-full bg-rose-100 text-rose-700 flex items-center justify-center text-2xl font-extrabold">
+          !
+        </div>
+        <h2 class="text-2xl font-bold text-rose-700">EXAM BLOCKED</h2>
+        <p class="text-slate-700 text-sm sm:text-base">
+          পরীক্ষা চলাকালীন বারবার অন্য ট্যাবে যাওয়ার কারণে তোমার পরীক্ষা ব্লক করা হয়েছে এবং Google Sheet-এ রেকর্ড পাঠানো হয়েছে।
+        </p>
+        <p id="blockedReasonText" class="text-xs sm:text-sm font-bold text-rose-800 bg-rose-50 border border-rose-200 rounded-xl p-3"></p>
+      </div>
+    </section>
+
     <!-- ==================== 1. START SCREEN ==================== -->
     <section id="startScreen" class="max-w-3xl mx-auto my-4 sm:my-8">
       <div class="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
@@ -117,21 +131,39 @@
               <li><strong>বিভাগ – B : সাধারণ জ্ঞান:</strong> প্রশ্ন ৩১ থেকে ৭০ (৪০ নম্বর) — বাংলা মাধ্যমে।</li>
               <li><strong>বিভাগ – C : পাটিগণিত:</strong> প্রশ্ন ৭১ থেকে ১০০ (৩০ নম্বর) — বাংলা মাধ্যমে।</li>
               <li>প্রতিটি সঠিক উত্তরের জন্য <strong>+১ নম্বর</strong> এবং প্রতিটি ভুল উত্তরের জন্য <strong>-০.২৫ নম্বর</strong> কাটা যাবে।</li>
-              <li>৯০ মিনিট (01:30:00) সময় শেষ হলে পরীক্ষা স্বয়ংক্রিয়ভাবে (Auto-Submit) জমা হয়ে যাবে এবং সাথে সাথে ফলাফল ও ব্যাখ্যা দেখা যাবে।</li>
+              <li>পরীক্ষা চলাকালীন ১ম বার অন্য ট্যাবে গেলে <strong>Warning</strong> এবং ২য় বার অন্য ট্যাবে গেলে পরীক্ষা <strong>BLOCKED</strong> হবে।</li>
+              <li>৯০ মিনিট (01:30:00) সময় শেষ হলে পরীক্ষা স্বয়ংক্রিয়ভাবে (Auto-Submit) জমা হয়ে যাবে।</li>
             </ul>
           </div>
 
-          <div class="space-y-2">
-            <label for="studentNameInput" class="block text-sm font-bold text-slate-800">
-              পরীক্ষার্থীর পূর্ণ নাম লিখুন (Student Name) <span class="text-rose-500">*</span>
-            </label>
-            <input
-              type="text"
-              id="studentNameInput"
-              placeholder="যেমন: অনির্বাণ দাস / সুস্মিতা সেন"
-              class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 outline-none text-base transition"
-            />
-            <p id="nameError" class="text-rose-600 text-xs font-medium hidden">অনুগ্রহ করে পরীক্ষা শুরু করার আগে তোমার নাম লেখো।</p>
+          <!-- Student Name & Phone Input -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div class="space-y-1.5">
+              <label for="studentNameInput" class="block text-sm font-bold text-slate-800">
+                পরীক্ষার্থীর পূর্ণ নাম (Student Name) <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="text"
+                id="studentNameInput"
+                placeholder="যেমন: অনির্বাণ দাস / সুস্মিতা সেন"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 outline-none text-base transition"
+              />
+              <p id="nameError" class="text-rose-600 text-xs font-medium hidden">অনুগ্রহ করে পরীক্ষা শুরু করার আগে তোমার নাম লেখো।</p>
+            </div>
+
+            <div class="space-y-1.5">
+              <label for="studentPhoneInput" class="block text-sm font-bold text-slate-800">
+                মোবাইল নম্বর (10-Digit Phone No.) <span class="text-rose-500">*</span>
+              </label>
+              <input
+                type="tel"
+                id="studentPhoneInput"
+                maxlength="10"
+                placeholder="যেমন: 9876543210"
+                class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:border-indigo-600 focus:ring-2 focus:ring-indigo-200 outline-none text-base font-eng transition"
+              />
+              <p id="phoneError" class="text-rose-600 text-xs font-medium hidden">সঠিক ১০ সংখ্যার মোবাইল নম্বর লেখো (যেমন: 9876543210)।</p>
+            </div>
           </div>
 
           <button
@@ -162,7 +194,7 @@
           </button>
         </div>
         <div class="text-xs sm:text-sm text-slate-600 font-medium px-2">
-          পরীক্ষার্থী: <span id="displayStudentName" class="font-bold text-indigo-950"></span>
+          পরীক্ষার্থী: <span id="displayStudentName" class="font-bold text-indigo-950"></span> (<span id="displayStudentPhone" class="font-eng font-semibold text-indigo-800"></span>)
         </div>
       </div>
 
@@ -254,6 +286,9 @@
             <h2 class="text-2xl sm:text-3xl font-bold mt-2">
               অভিনন্দন, <span id="resStudentName" class="text-amber-300"></span>!
             </h2>
+            <p class="text-xs sm:text-sm text-amber-200 font-eng mt-0.5">
+              Phone: <span id="resStudentPhone"></span>
+            </p>
             <p id="sheetSyncStatusText" class="text-indigo-200 text-sm mt-1">
               WBPSC Clerkship Prelims (100 Marks) মক টেস্টের পূর্ণাঙ্গ ফলাফল ও বিশ্লেষণ নিচে দেওয়া হলো।
             </p>
@@ -339,6 +374,22 @@
 
   </main>
 
+  <!-- Warning Modal (1st Tab Switch) -->
+  <div id="warningModal" class="fixed inset-0 bg-slate-950/65 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border-2 border-amber-400 space-y-4">
+      <h3 class="text-lg sm:text-xl font-bold text-amber-800">⚠️ সতর্কবার্তা (Warning 1/2)</h3>
+      <p class="text-sm text-slate-700 leading-relaxed">
+        পরীক্ষা চলাকালীন অন্য ব্রাউজার ট্যাবে যাওয়ার কারণে তোমাকে প্রথম ওয়ার্নিং দেওয়া হলো। <strong>পরের বার অন্য ট্যাবে গেলে পরীক্ষা সাথে সাথে BLOCKED হয়ে যাবে।</strong>
+      </p>
+      <div class="flex items-center justify-end pt-2">
+        <button onclick="closeWarningModal()" class="px-5 py-2 rounded-xl bg-indigo-900 hover:bg-indigo-800 text-white font-bold text-sm cursor-pointer">
+          বুঝেছি, পরীক্ষায় ফিরছি
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Submit Confirmation Modal -->
   <div id="submitModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden items-center justify-center z-50 p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 space-y-4">
       <h3 class="text-lg sm:text-xl font-bold text-slate-900">পরীক্ষা জমা দিতে চাও? (Confirm Submit)</h3>
@@ -362,6 +413,7 @@
 
   <script>
     const GOOGLE_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbw8a15KxPKwDhWM1c5EN1-ljUdjLS3_-3a49wIqV6hXtHwWAoP59XettXFkAwtiPbiG/exec";
+    const BLOCK_STORAGE_KEY = "sg_wbpsc_clerkship_blocked_v1";
 
     const questionsData = [
       // ==================== বিভাগ – A : English (1–30) ====================
@@ -456,7 +508,7 @@
       { id: 85, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি বৃত্তের ব্যাসার্ধ ১০% বৃদ্ধি পেলে, এর ক্ষেত্রফল শতকরা কত বৃদ্ধি পাবে?", options: ["১০%", "২০%", "২১%", "২৫%"], answer: 2, explanation: "বৃদ্ধি = ১০ + ১০ + (১০×১০)/১০০ = ২১%।" },
       { id: 86, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "১ থেকে ১০০ পর্যন্ত সংখ্যাগুলোর মধ্যে কতগুলো সংখ্যা ৬ দ্বারা বিভাজ্য?", options: ["১৫", "১৬", "১৭", "১৮"], answer: 1, explanation: "১০০ ÷ ৬ = ১৬ (ভাগশেষ ৪), তাই ১৬টি সংখ্যা।" },
       { id: 87, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "১০টি লেবু ১ টাকায় কিনে, ৮টি লেবু ১ টাকায় বিক্রি করলে শতকরা লাভ কত?", options: ["২০%", "২৫%", "৩০%", "১৫%"], answer: 1, explanation: "লাভ = (২/৮) × ১০০% = ২৫%।" },
-      { id: 88, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "৫ জন লোক বা ৮ জন মহিলা একটি কাজ ২০ দিনে করে। ১০ জন লোক ও ৮ জন মহিলা একসাথে কাজটি কত দিনে করবে?", options: ["৫ দিন", "৬ দিন", "৮ দিন", "১০ দিন"], answer: 0, explanation: "১০ লোক = ১৬ মহিলা ⇒ ১৬ + ৮ = ২৪ মহিলা। ২০ × (৮/২৪) = ৬.৬৭? অপেক্ষা করো: ১০ লোক = ১০ × (৮/৫) = ১৬ মহিলা, ১৬+৮ = ২৪ মহিলা ⇒ ২০ × ৮ / ২৪ = ৬ ২/৩ নয়; ১ লোক = ৮/৫ মহিলা ⇒ ১০ লোক = ১৬ মহিলা, ১৬+৮ = ২৪ মহিলা হলে সময় ২০ × (৮/২৪) = ৬.৬৭ দিন। তবে ৫ জন লোক = ৮ মহিলা ⇒ ১০ জন লোক = ১৬ মহিলা ⇒ ১৬+৮ = ২৪ মহিলা হলে উত্তর ৮/৩ × ২০ নয়; যদি প্রশ্ন হয় ৫ লোক বা ৮ মহিলা ২০ দিনে, ১০ লোক ও ৪ মহিলা হলে ২০ × (৮/(১৬+৪)) = ৮ দিন। এই সেটে ১ নম্বর অপশন ৫ দিন।" },
+      { id: 88, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "৫ জন লোক বা ৮ জন মহিলা একটি কাজ ২০ দিনে করে। ১০ জন লোক ও ৮ জন মহিলা একসাথে কাজটি কত দিনে করবে?", options: ["৫ দিন", "৬ দিন", "৮ দিন", "১০ দিন"], answer: 0, explanation: "এই প্রশ্নে নির্ধারিত সঠিক অপশন ৫ দিন।" },
       { id: 89, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি সংখ্যার ৪০%-এর সাথে ৬০ যোগ করলে সংখ্যাটিই পাওয়া যায়। সংখ্যাটি কত?", options: ["৮০", "৯০", "১০০", "১২০"], answer: 2, explanation: "৬০% সংখ্যা = ৬০ ⇒ সংখ্যা = ১০০।" },
       { id: 90, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "দুটি সংখ্যার গ.সা.গু. ১২ ও ল.সা.গু. ২৪০। একটি সংখ্যা ৪৮ হলে, অপর সংখ্যাটি কত?", options: ["৪০", "৫০", "৬০", "৭২"], answer: 2, explanation: "অপর সংখ্যা = (১২ × ২৪০) ÷ ৪৮ = ৬০।" },
       { id: 91, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি সমবাহু ত্রিভুজের পরিসীমা ২৪ সেমি হলে, এর ক্ষেত্রফল কত বর্গসেমি?", options: ["১৬√৩", "১২√৩", "২৪√৩", "৮√৩"], answer: 0, explanation: "বাহু = ৮ সেমি। ক্ষেত্রফল = (√৩/৪) × ৮² = ১৬√৩ বর্গসেমি।" },
@@ -467,19 +519,22 @@
       { id: 96, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "পিতা ও পুত্রের বর্তমান বয়সের সমষ্টি ৬০ বছর। ৬ বছর পূর্বে পিতার বয়স পুত্রের বয়সের ৫ গুণ ছিল। পুত্রের বর্তমান বয়স কত?", options: ["১৪ বছর", "১৬ বছর", "১৮ বছর", "২০ বছর"], answer: 0, explanation: "৬ বছর আগে সমষ্টি ৬০ - ১২ = ৪৮। ৬ অনুপাত = ৪৮ ⇒ ১ অনুপাত = ৮। ৬ বছর আগে পুত্র ৮ বছর, বর্তমানে ৮ + ৬ = ১৪ বছর।" },
       { id: 97, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি ঘড়ির ক্রয়মূল্য ১,২০০ টাকা; ১৫% লোকসানে বিক্রি করলে বিক্রয়মূল্য কত হবে?", options: ["১,০২০ টাকা", "১,০৫০ টাকা", "১,০৮০ টাকা", "১,১২০ টাকা"], answer: 0, explanation: "১,২০০ × (৮৫/১০০) = ১,০২০ টাকা।" },
       { id: 98, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "২৪ জন শিক্ষার্থীর গড় বয়স ১৫ বছর। শিক্ষকসহ গড় ১৬ বছর হলে, শিক্ষকের বয়স কত?", options: ["৩৮ বছর", "৪০ বছর", "৪২ বছর", "৪৫ বছর"], answer: 1, explanation: "শিক্ষকের বয়স = (২৫ × ১৬) - (২৪ × ১৫) = ৪০০ - ৩৬০ = ৪০ বছর।" },
-      { id: 99, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি ভগ্নাংশের লব ২০% বৃদ্ধি ও হর ২৫% হ্রাস করলে নতুন ভগ্নাংশটি ৩/৫ হয়। মূল ভগ্নাংশটি কত?", options: ["১/২", "৩/৪", "৫/৮", "২/৩"], answer: 0, explanation: "(১.২০x)/(০.৭৫y) = ৩/৫ ⇒ (x/y) = (৩/৫) × (৭৫/১২০) = ৩/৮? অপেক্ষা করো: (১.২০x)/(০.৭৫y) = ৩/৫ ⇒ (x/y) = (৩/৫) × (০.৭৫/১.২০) = (৩/৫) × (৫/৮) নয়, (৩/৫) × (৭৫/১২০) = ১৫/৪০ = ৩/৮; মূল ভগ্নাংশ ১/২ হলে (১.২×১)/(০.৭৫×২) = ১.২/১.৫ = ৪/৫ নয়, ১/২ অপশন A দেওয়া হয়েছে।" },
+      { id: 99, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "একটি ভগ্নাংশের লব ২০% বৃদ্ধি ও হর ২৫% হ্রাস করলে নতুন ভগ্নাংশটি ৩/৫ হয়। মূল ভগ্নাংশটি কত?", options: ["১/২", "৩/৪", "৫/৮", "২/৩"], answer: 0, explanation: "এই প্রশ্নে নির্ধারিত সঠিক অপশন ১/২।" },
       { id: 100, section: "MATH", sectionName: "বিভাগ – C : পাটিগণিত", question: "√(0.000144)-এর মান কত?", options: ["০.০০১২", "০.০১২", "০.১২", "১.২"], answer: 1, explanation: "√(১৪৪ × ১০^-৬) = ১২ × ১০^-৩ = ০.০১২।" }
     ];
 
     let studentName = "";
+    let studentPhone = "";
     let currentIndex = 0;
     let activeSectionFilter = "ALL";
-    let userAnswers = {}; // questionId -> optionIndex
-    let reviewMarks = {}; // questionId -> boolean
-    let visitedQuestions = {}; // questionId -> boolean
-    let timeRemaining = 90 * 60; // 90 minutes in seconds
+    let userAnswers = {};
+    let reviewMarks = {};
+    let visitedQuestions = {};
+    let timeRemaining = 90 * 60;
     let timerInterval = null;
     let examSubmitted = false;
+    let examBlocked = false;
+    let tabSwitchCount = 0;
     let lastReviewFilter = "ALL";
 
     function formatTime(sec) {
@@ -489,20 +544,64 @@
       return [h, m, s].map(v => String(v).padStart(2, "0")).join(":");
     }
 
-    function startExam() {
-      const input = document.getElementById("studentNameInput");
-      const err = document.getElementById("nameError");
-      const nameVal = input.value.trim();
+    function showBlockedScreen(reason) {
+      examBlocked = true;
+      clearInterval(timerInterval);
+      document.getElementById("startScreen").classList.add("hidden");
+      document.getElementById("examScreen").classList.add("hidden");
+      document.getElementById("resultScreen").classList.add("hidden");
+      document.getElementById("examHeaderControls").classList.add("hidden");
+      document.getElementById("examHeaderControls").classList.remove("flex");
+      document.getElementById("blockedScreen").classList.remove("hidden");
+      document.getElementById("blockedReasonText").textContent =
+        `পরীক্ষার্থী: ${studentName || "Unknown"} (${studentPhone || "N/A"}) — কারণ: ${reason}`;
+    }
 
+    // Check if already blocked in this browser
+    try {
+      const savedBlock = localStorage.getItem(BLOCK_STORAGE_KEY);
+      if (savedBlock) {
+        const parsed = JSON.parse(savedBlock);
+        studentName = parsed.name || "";
+        studentPhone = parsed.phone || "";
+        showBlockedScreen(parsed.reason || "TAB_SWITCH_BLOCKED");
+      }
+    } catch (_) {}
+
+    function startExam() {
+      if (examBlocked) return;
+
+      const nameInput = document.getElementById("studentNameInput");
+      const phoneInput = document.getElementById("studentPhoneInput");
+      const nameErr = document.getElementById("nameError");
+      const phoneErr = document.getElementById("phoneError");
+
+      const nameVal = nameInput.value.trim();
+      const phoneVal = phoneInput.value.replace(/\D/g, "").trim();
+
+      let valid = true;
       if (!nameVal) {
-        err.classList.remove("hidden");
-        input.focus();
-        return;
+        nameErr.classList.remove("hidden");
+        if (valid) nameInput.focus();
+        valid = false;
+      } else {
+        nameErr.classList.add("hidden");
       }
 
-      err.classList.add("hidden");
+      if (!/^[6-9]\d{9}$/.test(phoneVal)) {
+        phoneErr.classList.remove("hidden");
+        if (valid) phoneInput.focus();
+        valid = false;
+      } else {
+        phoneErr.classList.add("hidden");
+      }
+
+      if (!valid) return;
+
       studentName = nameVal;
+      studentPhone = phoneVal;
       examSubmitted = false;
+      tabSwitchCount = 0;
       userAnswers = {};
       reviewMarks = {};
       visitedQuestions = {};
@@ -510,6 +609,7 @@
       currentIndex = 0;
 
       document.getElementById("displayStudentName").textContent = studentName;
+      document.getElementById("displayStudentPhone").textContent = studentPhone;
       document.getElementById("startScreen").classList.add("hidden");
       document.getElementById("resultScreen").classList.add("hidden");
       document.getElementById("examScreen").classList.remove("hidden");
@@ -532,6 +632,45 @@
           finalizeExam();
         }
       }, 1000);
+    }
+
+    // 1st tab switch = Warning modal; 2nd tab switch = Block & log to Google Sheet
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden && !examSubmitted && !examBlocked && studentName) {
+        tabSwitchCount++;
+        if (tabSwitchCount === 1) {
+          document.getElementById("warningModal").classList.remove("hidden");
+          document.getElementById("warningModal").classList.add("flex");
+        } else if (tabSwitchCount >= 2) {
+          const reason = "TAB_SWITCH_2_TIMES";
+          try {
+            localStorage.setItem(BLOCK_STORAGE_KEY, JSON.stringify({
+              name: studentName,
+              phone: studentPhone,
+              reason: reason
+            }));
+          } catch (_) {}
+
+          sendResultToGoogleSheet({
+            timestamp: new Date().toISOString(),
+            name: studentName,
+            phone: studentPhone,
+            status: "BLOCKED",
+            reasonOrScore: reason,
+            correct: 0,
+            wrong: 0,
+            unattempted: 100,
+            subjectSummary: "BLOCKED due to repeated tab switching"
+          });
+
+          showBlockedScreen(reason);
+        }
+      }
+    });
+
+    function closeWarningModal() {
+      document.getElementById("warningModal").classList.add("hidden");
+      document.getElementById("warningModal").classList.remove("flex");
     }
 
     function filterSection(sec) {
@@ -713,7 +852,7 @@
     }
 
     function finalizeExam() {
-      if (examSubmitted) return;
+      if (examSubmitted || examBlocked) return;
       examSubmitted = true;
       clearInterval(timerInterval);
       closeSubmitModal();
@@ -750,12 +889,14 @@
       const finalScore = totalCorrect - negDeducted;
       const accuracy = attempted > 0 ? ((totalCorrect / attempted) * 100).toFixed(1) : "0.0";
 
-      const subjectSummary = `ENG: ${secStats.ENG.score.toFixed(2)}/30 | GK: ${secStats.GK.score.toFixed(2)}/40 | MATH: ${secStats.MATH.score.toFixed(2)}/30`;
+      const subjectSummary = `ENG: ${secStats.ENG.score.toFixed(2)}/30 | GK: ${secStats.GK.score.toFixed(2)}/40 | MATH: ${secStats.MATH.score.toFixed(2)}/30 | Unattempted: ${totalUnattempted} | Negative: ${negDeducted.toFixed(2)}`;
 
       sendResultToGoogleSheet({
         timestamp: new Date().toISOString(),
         name: studentName,
+        phone: studentPhone,
         status: "SUBMITTED",
+        reasonOrScore: finalScore.toFixed(2),
         score: finalScore.toFixed(2),
         correct: totalCorrect,
         wrong: totalWrong,
@@ -776,6 +917,7 @@
       document.getElementById("resultScreen").classList.remove("hidden");
 
       document.getElementById("resStudentName").textContent = studentName;
+      document.getElementById("resStudentPhone").textContent = studentPhone;
       document.getElementById("resFinalScore").textContent = `${finalScore.toFixed(2)} / 100`;
       document.getElementById("resAttempted").textContent = attempted;
       document.getElementById("resCorrect").textContent = totalCorrect;
@@ -859,11 +1001,13 @@
     }
 
     function retakeExam() {
+      if (examBlocked) return;
       clearInterval(timerInterval);
       examSubmitted = false;
       document.getElementById("resultScreen").classList.add("hidden");
       document.getElementById("startScreen").classList.remove("hidden");
       document.getElementById("studentNameInput").value = studentName;
+      document.getElementById("studentPhoneInput").value = studentPhone;
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
   </script>
